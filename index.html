@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>도유 영단어</title>
+<meta name="theme-color" content="#FFF5D9">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="도유 영단어">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: 모바일 한 칼럼 앱. 위에 코인 칩 헤더, 가운데 화면, 아래 고정 탭바. 크림 바탕 + 보라 포인트 + 금색 코인. */
+:root{
+  --bg:#FFF5D9; --surface:#FFFFFF; --ink:#2A2140; --ink2:#6B6283; --line:#EADFC0;
+  --accent:#7A5AC8; --accent-ink:#FFFFFF; --accent-soft:#EBE3FB;
+  --coin:#F4B73E; --coin-edge:#C98A12; --coin-ink:#6B4200;
+  --coin2:#B9BCD0; --coin2-edge:#7E82A3; --coin3:#E8708F; --coin3-edge:#A8405E;
+  --ok:#23895A; --ok-soft:#DDF3E8; --bad:#C93A52; --bad-soft:#FBE3E8;
+  --track:#EDE6D3;
+  --c1:#7A5AC8; --c2:#B396EE; --c3:#DCD0F7; --c4:#EDE6D3;
+  --m1:#7A5AC8; --m2:#E79BC8; --m3:#EFB84F;
+  --font:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;
+  padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent}
+.shell{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-top:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.02em}
+.brand b{color:var(--accent)}
+.coinchip{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700}
+.coinimg{border-radius:50%;object-fit:cover;display:block}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.card h2 small{font-size:12px;font-weight:500;color:var(--ink2);margin-left:6px}
+.sub{color:var(--ink2);font-size:13px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.title{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.25;text-wrap:balance}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:16px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.coin{background:var(--coin);color:var(--coin-ink)}
+
+/* steps */
+.step{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900}
+.step.done .n{background:var(--ok-soft);color:var(--ok)}
+.step b{display:block;font-size:16px}
+.divider{height:1px;background:var(--line)}
+
+/* word list */
+.words{display:flex;flex-direction:column}
+.w{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.w:first-child{border-top:0}
+.w .en{font-weight:700;font-size:16px}
+.w .ko{color:var(--ink2);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c4);border:1.5px solid var(--c2)}
+.dot.new{background:var(--c3);border-color:var(--c3)}
+.dot.almost{background:var(--c2);border-color:var(--c2)}
+.dot.perfect{background:var(--c1);border-color:var(--c1)}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+
+/* progress */
+.track{height:12px;border-radius:999px;background:var(--track);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+.fill.gold{background:var(--coin)}
+.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;background:var(--track);gap:2px}
+.stack>i{display:block;height:100%;min-width:0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.legend b{color:var(--ink)}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat4>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat4 .lab{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:5px}
+.stat4 .big{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.stat4 .pc{font-size:12px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigstat{display:flex;flex-direction:column;gap:2px}
+.bigstat .lab{font-size:13px;color:var(--ink2)}
+.bigstat .v{font-size:38px;font-weight:900;color:var(--accent);letter-spacing:-.03em;line-height:1.1}
+.bigstat .v small{font-size:15px;color:var(--ink2);font-weight:700}
+.catrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.tag{font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--coin);color:var(--coin-ink)}
+.tag.adv{background:var(--accent-soft);color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+label.btn{cursor:pointer}
+.uplist{max-height:340px;overflow:auto;display:flex;flex-direction:column}
+.up-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.up-row:first-child{border-top:0}
+.upin{min-width:0;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 10px}
+.tag.mine{background:var(--m2);color:#3A1030}
+.note{border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.note.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.mid{background:var(--ok-soft);color:var(--ok)}
+.catrow .t{min-width:0}
+.catrow .t b{display:block;font-size:14px}
+.catrow .t span{display:block;font-size:12px;color:var(--ink2)}
+.catrow .p{font-weight:900;font-size:18px}
+
+/* flashcard */
+.flash{min-height:300px;border-radius:28px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;width:100%}
+.flash .en{font-size:44px;font-weight:900;letter-spacing:-.02em;word-break:break-word}
+.flash .ko{font-size:26px;font-weight:700;color:var(--accent);min-height:40px}
+.flash .hint{font-size:13px;color:var(--ink2)}
+
+/* test */
+.q-prompt{font-size:30px;font-weight:900;letter-spacing:-.02em;text-align:center;word-break:break-word;padding:10px 0}
+.q-kind{display:flex;gap:8px;justify-content:center}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:17px;padding:10px 14px;text-align:left}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ans{width:100%;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:22px;font-weight:700;text-align:center;padding:8px 14px}
+.ans:focus{border-color:var(--accent);outline:none}
+.mask{font-size:22px;letter-spacing:.12em;color:var(--ink2);text-align:center;font-weight:700;word-break:break-all}
+.score{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.wrong{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.wrong:first-child{border-top:0}
+.wrong .a{color:var(--ok);font-weight:700;text-align:right}
+.wrong .g{color:var(--bad);font-size:13px;grid-column:1/-1}
+
+/* coins */
+.bigcoin{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
+.bigcoin .amt{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.log div:first-child{border-top:0}
+.plus{color:var(--ok);font-weight:900}
+.minus{color:var(--bad);font-weight:900}
+.empty{color:var(--ink2);font-size:14px;padding:6px 0}
+
+/* settings */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700}
+.field input[type=text]{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));z-index:5}
+.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:12px;font-weight:700;color:var(--ink2)}
+.tab[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(20,12,40,.55);display:grid;place-items:center;padding:20px;z-index:20}
+.modal{background:var(--surface);border-radius:24px;padding:22px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.modal h3{font-size:20px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.fill{transition:none}}
+@media (max-width:360px){.stat4{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+
+<div class="shell" id="app"></div>
+<div id="modal"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+/* ============ 단어장 (초등 심화 · 중학 필수 · 중학 심화 영단어) ============ */
+const RAW_EL = `happy|행복한
+sad|슬픈
+angry|화난
+tired|피곤한
+hungry|배고픈
+thirsty|목마른
+sleepy|졸린
+scared|무서워하는
+excited|신이 난
+nervous|긴장한
+proud|자랑스러운
+lonely|외로운
+surprised|놀란
+worried|걱정하는
+bored|지루한
+kind|친절한
+brave|용감한
+shy|수줍은
+funny|웃긴
+smart|똑똑한
+doctor|의사
+nurse|간호사
+farmer|농부
+singer|가수
+dancer|무용수
+cook|요리사
+police officer|경찰관
+firefighter|소방관
+pilot|조종사
+artist|화가
+scientist|과학자
+driver|운전사
+baker|제빵사
+dentist|치과 의사
+engineer|기술자
+writer|작가
+actor|배우
+soldier|군인
+lawyer|변호사
+businessman|사업가
+hospital|병원
+bank|은행
+museum|박물관
+airport|공항
+station|역
+market|시장
+park|공원
+zoo|동물원
+restaurant|식당
+post office|우체국
+bakery|빵집
+bookstore|서점
+supermarket|슈퍼마켓
+church|교회
+theater|극장
+farm|농장
+city|도시
+village|마을
+beach|해변
+mountain|산
+river|강
+lake|호수
+forest|숲
+island|섬
+ocean|바다
+bridge|교량
+street|거리
+road|도로
+run|달리다
+walk|걷다
+jump|뛰다
+swim|수영하다
+fly|날다
+climb|오르다
+sit|앉다
+stand|서다
+sleep|자다
+wake up|일어나다
+eat|먹다
+drink|마시다
+read|읽다
+write|쓰다
+listen|듣다
+speak|말하다
+sing|노래하다
+dance|춤추다
+draw|그리다
+paint|색칠하다
+play|놀다
+study|공부하다
+work|일하다
+wash|씻다
+open|열다
+close|닫다
+buy|사다
+sell|팔다
+give|주다
+take|가져가다
+bring|가져오다
+make|만들다
+help|돕다
+ask|묻다
+answer|대답하다
+think|생각하다
+know|알다
+learn|배우다
+teach|가르치다
+love|사랑하다
+like|좋아하다
+want|원하다
+need|필요하다
+find|찾다
+visit|방문하다
+travel|여행하다
+meet|만나다
+call|전화하다
+wait|기다리다
+win|이기다
+lose|지다
+big|큰
+small|작은
+long|긴
+short|짧은
+tall|키가 큰
+fast|빠른
+slow|느린
+new|새로운
+old|오래된
+young|어린
+heavy|무거운
+light|가벼운
+easy|쉬운
+difficult|어려운
+beautiful|아름다운
+ugly|못생긴
+clean|깨끗한
+dirty|더러운
+quiet|조용한
+noisy|시끄러운
+expensive|비싼
+cheap|싼
+full|가득 찬
+empty|텅 빈
+dangerous|위험한
+safe|안전한
+important|중요한
+special|특별한
+famous|유명한
+popular|인기 있는
+different|다른
+same|같은
+strong|강한
+weak|약한
+rich|부유한
+poor|가난한
+sick|아픈
+healthy|건강한
+medicine|약
+exercise|운동
+accident|사고
+hobby|취미
+soccer|축구
+baseball|야구
+basketball|농구
+music|음악
+movie|영화
+game|게임
+picture|그림
+camera|카메라
+computer|컴퓨터
+phone|전화기
+television|텔레비전
+trip|여행
+vacation|방학
+holiday|공휴일
+birthday|생일
+party|파티
+present|선물
+festival|축제
+sun|태양
+moon|달
+star|별
+sky|하늘
+cloud|구름
+rain|비
+snow|눈
+wind|바람
+flower|꽃
+tree|나무
+grass|풀
+leaf|잎
+earth|지구
+country|나라
+world|세계
+space|우주
+air|공기
+fire|불
+stone|돌
+sand|모래
+wave|파도
+rainbow|무지개
+weather|날씨
+season|계절
+idea|생각
+story|이야기
+dream|꿈
+wish|소원
+secret|비밀
+problem|문제
+question|질문
+reason|이유
+future|미래
+past|과거
+life|삶
+peace|평화
+history|역사
+language|언어
+culture|문화
+health|건강
+money|돈
+price|가격
+size|크기
+number|숫자
+color|색깔
+shape|모양`;
+
+const RAW_MID = `accept|받아들이다
+achieve|성취하다
+add|더하다
+agree|동의하다
+allow|허락하다
+appear|나타나다
+arrive|도착하다
+believe|믿다
+borrow|빌리다
+lend|빌려주다
+build|짓다
+carry|나르다
+catch|잡다
+change|바꾸다
+choose|선택하다
+collect|모으다
+compare|비교하다
+continue|계속하다
+cover|덮다
+create|창조하다
+cross|건너다
+cry|울다
+cut|자르다
+decide|결정하다
+describe|묘사하다
+destroy|파괴하다
+develop|발전시키다
+die|죽다
+discover|발견하다
+discuss|토론하다
+enjoy|즐기다
+enter|들어가다
+escape|탈출하다
+expect|기대하다
+explain|설명하다
+fall|떨어지다
+feel|느끼다
+fight|싸우다
+fill|채우다
+finish|끝내다
+follow|따라가다
+forget|잊다
+forgive|용서하다
+gather|모이다
+grow|자라다
+guess|추측하다
+happen|벌어지다
+hide|숨기다
+hope|바라다
+hurt|다치게 하다
+imagine|상상하다
+improve|향상시키다
+invite|초대하다
+join|가입하다
+keep|유지하다
+kick|차다
+kill|죽이다
+laugh|웃다
+lead|이끌다
+leave|떠나다
+lift|들어 올리다
+look|보다
+mean|의미하다
+measure|측정하다
+mix|섞다
+move|움직이다
+notice|알아차리다
+obey|복종하다
+offer|제공하다
+order|주문하다
+pass|통과하다
+pay|지불하다
+plan|계획하다
+plant|심다
+point|가리키다
+practice|연습하다
+prepare|준비하다
+protect|보호하다
+prove|증명하다
+pull|당기다
+push|밀다
+put|놓다
+reach|도달하다
+receive|받다
+remember|기억하다
+repeat|반복하다
+return|돌아오다
+ride|타다
+ring|울리다
+save|구하다
+send|보내다
+share|나누다
+shine|빛나다
+shout|소리치다
+show|보여주다
+smile|미소 짓다
+solve|해결하다
+start|시작하다
+stay|머무르다
+steal|훔치다
+stop|멈추다
+succeed|성공하다
+suggest|제안하다
+throw|던지다
+touch|만지다
+try|시도하다
+turn|돌다
+use|사용하다
+wear|입다
+wonder|궁금해하다
+ability|능력
+adventure|모험
+advice|조언
+age|나이
+animal|동물
+area|지역
+army|군대
+art|미술
+attention|주의
+battle|전투
+beginning|처음
+business|사업
+capital|수도
+cause|원인
+center|중심
+century|세기
+chance|기회
+character|성격
+choice|선택
+community|공동체
+condition|상태
+contest|대회
+courage|용기
+custom|관습
+danger|위험
+death|죽음
+decision|결정
+difference|차이
+direction|방향
+distance|떨어진 길이
+earthquake|지진
+education|교육
+effort|노력
+emergency|비상사태
+energy|에너지
+environment|환경
+event|행사
+example|예시
+experience|경험
+fact|사실
+fear|두려움
+feeling|감정
+field|들판
+floor|바닥
+foreigner|외국인
+freedom|자유
+government|정부
+group|집단
+habit|습관
+hero|영웅
+human|인간
+information|정보
+insect|곤충
+interest|관심
+invention|발명
+journey|여정
+kingdom|왕국
+knowledge|지식
+law|법
+lesson|수업
+letter|편지
+level|수준
+list|목록
+luck|행운
+machine|기계
+magic|마법
+manner|예절
+meaning|의미
+member|회원
+memory|기억
+message|메시지
+method|방법
+mind|마음
+mistake|실수
+moment|순간
+nature|자연
+news|소식
+opinion|의견
+pain|고통
+pattern|무늬
+person|사람
+planet|행성
+power|힘
+president|대통령
+prince|왕자
+princess|공주
+prize|상
+purpose|목적
+king|왕
+queen|여왕
+race|경주
+record|기록
+report|보고서
+result|결과
+rule|규칙
+science|과학
+scene|장면
+sense|감각
+service|서비스
+society|사회
+speech|연설
+speed|속도
+sport|스포츠
+success|성공
+system|체계
+talent|재능
+task|과제
+team|팀
+technology|과학 기술
+temperature|온도
+tool|도구
+tradition|전통
+traffic|교통
+treasure|보물
+trouble|어려움
+truth|진실
+uniform|제복
+value|가치
+victory|승리
+voice|목소리
+war|전쟁
+wealth|재산
+weight|무게
+youth|젊음
+able|할 수 있는
+afraid|두려운
+alive|살아 있는
+alone|혼자인
+amazing|놀라운
+ancient|고대의
+available|이용 가능한
+awake|깨어 있는
+bright|밝은
+busy|바쁜
+careful|조심하는
+certain|확실한
+common|흔한
+complete|완전한
+correct|옳은
+crazy|미친
+curious|호기심 많은
+dark|어두운
+dead|죽은
+deep|깊은
+delicious|맛있는
+dry|마른
+early|이른
+equal|동등한
+exact|정확한
+fair|공정한
+foolish|어리석은
+foreign|외국의
+free|자유로운
+general|일반적인
+gentle|부드러운
+glad|기쁜
+global|세계적인
+great|훌륭한
+honest|정직한
+huge|거대한
+ill|병든
+impossible|불가능한
+polite|공손한
+possible|가능한
+private|사적인
+public|공공의
+ready|준비된
+real|진짜의
+serious|심각한
+sharp|날카로운
+silent|침묵하는
+simple|단순한
+smooth|매끄러운
+soft|푹신한
+sorry|미안한
+strange|이상한
+sudden|갑작스러운
+sweet|달콤한
+terrible|끔찍한
+thick|두꺼운
+thin|얇은
+unusual|특이한
+useful|유용한
+wet|젖은
+wide|넓은
+wild|야생의
+wise|현명한
+wonderful|멋진
+always|항상
+usually|보통
+often|자주
+sometimes|때때로
+never|결코 ~않다
+already|이미
+almost|거의
+also|또한
+away|멀리
+together|함께
+again|다시
+ago|~전에
+soon|곧
+suddenly|갑자기
+finally|마침내
+quickly|빠르게
+slowly|천천히
+carefully|조심스럽게
+really|정말
+maybe|아마도
+only|오직
+enough|충분한
+just|방금
+still|여전히
+yet|아직
+forever|영원히
+outside|바깥에
+inside|안에
+above|~위에
+below|~아래에
+between|~사이에
+among|~중에
+during|~동안
+until|~까지
+without|~없이
+through|~를 통과하여
+against|~에 반대하여
+however|그러나
+because|왜냐하면
+although|비록 ~지만
+instead|대신에`;
+
+const RAW_HI = `abandon|버리다
+absorb|흡수하다
+adapt|적응하다
+admire|존경하다
+admit|인정하다
+advertise|광고하다
+affect|영향을 미치다
+announce|발표하다
+apologize|사과하다
+approach|접근하다
+argue|논쟁하다
+arrange|배열하다
+assume|가정하다
+attach|붙이다
+attempt|꾀하다
+attract|끌어당기다
+avoid|피하다
+behave|행동하다
+bend|구부리다
+bless|축복하다
+blow|불다
+boil|끓이다
+bury|묻다
+calculate|계산하다
+cancel|취소하다
+celebrate|축하하다
+charge|청구하다
+chase|뒤쫓다
+claim|주장하다
+communicate|의사소통하다
+complain|불평하다
+concentrate|집중하다
+confirm|확인하다
+connect|연결하다
+consider|고려하다
+consist|이루어지다
+contain|포함하다
+convince|확신시키다
+cooperate|협력하다
+count|세다
+damage|손상시키다
+deal|다루다
+declare|선언하다
+decorate|장식하다
+define|정의하다
+deliver|배달하다
+depend|의존하다
+deserve|~할 자격이 있다
+determine|결심하다
+disappear|사라지다
+disturb|방해하다
+divide|분할하다
+donate|기부하다
+doubt|의심하다
+drag|끌다
+educate|교육하다
+employ|고용하다
+encourage|격려하다
+examine|조사하다
+exchange|교환하다
+exist|존재하다
+expand|확장하다
+express|표현하다
+fasten|매다
+flow|흐르다
+force|강요하다
+gain|얻다
+govern|통치하다
+greet|인사하다
+handle|처리하다
+harm|해치다
+ignore|무시하다
+impress|감동시키다
+include|포함시키다
+increase|증가하다
+inform|알리다
+injure|부상을 입히다
+insist|고집하다
+install|설치하다
+intend|의도하다
+interrupt|중단시키다
+introduce|소개하다
+judge|판단하다
+lack|부족하다
+last|지속되다
+lie|거짓말하다
+manage|관리하다
+mention|언급하다
+neglect|소홀히 하다
+observe|관찰하다
+occur|발생하다
+operate|작동하다
+owe|빚지고 있다
+own|소유하다
+participate|참가하다
+perform|공연하다
+permit|허가하다
+persuade|설득하다
+pollute|오염시키다
+praise|칭찬하다
+predict|예측하다
+prefer|선호하다
+preserve|보존하다
+prevent|막다
+produce|생산하다
+promise|약속하다
+publish|출판하다
+punish|벌주다
+quit|그만두다
+raise|올리다
+recognize|알아보다
+recycle|재활용하다
+reduce|줄이다
+refuse|거절하다
+regret|후회하다
+relax|휴식을 취하다
+release|풀어주다
+rely|의지하다
+remove|제거하다
+replace|대체하다
+represent|대표하다
+require|요구하다
+rescue|구조하다
+respond|응답하다
+review|복습하다
+reward|보상하다
+risk|위험을 무릅쓰다
+roll|구르다
+scare|겁주다
+search|수색하다
+select|고르다
+settle|정착하다
+shake|흔들다
+shrink|줄어들다
+spread|퍼지다
+stretch|늘이다
+struggle|애쓰다
+suffer|고통받다
+supply|공급하다
+support|지지하다
+surround|둘러싸다
+survive|살아남다
+suspect|혐의를 두다
+tend|~하는 경향이 있다
+tie|묶다
+translate|번역하다
+treat|대하다
+trust|신뢰하다
+unite|통합하다
+waste|낭비하다
+weigh|무게를 달다
+whisper|속삭이다
+wipe|닦다
+yell|고함치다
+access|접근권
+achievement|업적
+advantage|이점
+agreement|합의
+amount|양
+anger|분노
+appearance|외모
+atmosphere|분위기
+attitude|태도
+audience|청중
+author|저자
+average|평균
+background|배경
+balance|균형
+benefit|혜택
+border|국경
+brain|뇌
+branch|가지
+breath|숨
+budget|예산
+campaign|캠페인
+cancer|암
+career|경력
+cattle|가축
+ceremony|의식
+challenge|도전
+chemical|화학 물질
+circle|원
+citizen|시민
+climate|기후
+comfort|안락
+communication|의사소통 수단
+comparison|비교
+competition|경쟁
+concern|걱정거리
+conclusion|결론
+confidence|자신감
+conflict|갈등
+connection|연결
+consequence|귀결
+contact|접촉
+content|내용
+context|문맥
+contract|계약
+conversation|대화
+copy|복사본
+cost|비용
+crime|범죄
+crisis|위기
+criticism|비판
+crowd|군중
+currency|통화
+debate|토론
+decade|십 년
+degree|정도
+democracy|민주주의
+department|부서
+desire|욕망
+detail|세부 사항
+device|장치
+diet|식단
+disaster|재난
+discovery|발견물
+disease|질병
+display|전시
+donation|기부금
+drama|연극
+economy|경제
+edge|가장자리
+election|선거
+element|요소
+emotion|정서
+empire|제국
+employee|직원
+enemy|적
+engine|엔진
+entrance|입구
+equipment|장비
+error|오류
+evidence|증거
+evolution|진화
+exhibition|전시회
+expense|지출
+exit|출구
+expert|전문가
+explanation|해명
+expression|표현법
+factory|공장
+failure|실패
+fault|잘못
+feature|특징
+fee|요금
+fiction|소설
+figure|인물
+flame|불꽃
+flight|비행
+foundation|기초
+fuel|연료
+function|기능
+gap|틈
+generation|세대
+genius|천재
+goal|목표
+grade|성적
+guard|경비원
+guest|손님
+guide|안내자
+harvest|수확
+headline|헤드라인
+heritage|유산
+hint|힌트
+honor|명예
+hunter|사냥꾼
+identity|정체성
+image|이미지
+impact|충격
+income|수입
+industry|산업
+injury|부상
+instrument|악기
+insurance|보험
+intelligence|지능
+journal|일지
+justice|정의
+label|라벨
+labor|노동
+landscape|풍경
+layer|층
+leader|지도자
+leisure|여가
+license|면허
+limit|한계
+loss|손실
+majority|다수
+material|재료
+medal|메달
+minority|소수
+mission|임무
+mixture|혼합물
+mood|기분
+motion|움직임
+navy|해군
+neighbor|이웃
+nerve|신경
+object|물건
+officer|장교
+option|선택지
+origin|기원
+outcome|성과
+owner|주인
+parade|행진
+partner|동반자
+passenger|승객
+passion|열정
+path|길
+patient|환자
+payment|지불금
+pollution|오염
+population|인구
+position|위치
+poverty|가난
+prayer|기도
+pressure|압력
+principle|원칙
+priority|우선순위
+process|과정
+product|제품
+profit|이익
+progress|진보
+project|프로젝트
+property|소유물
+quality|품질
+quantity|수량
+range|범위
+rate|비율
+reality|현실
+recipe|요리법
+region|지방
+relationship|관계
+religion|종교
+resource|자원
+response|반응
+responsibility|책임
+revolution|혁명
+rhythm|리듬
+role|역할
+routine|일상
+salary|월급
+scholar|학자
+schedule|일정
+sentence|문장
+series|연속
+shadow|그림자
+shelter|대피처
+signal|신호
+skill|솜씨
+slave|노예
+solution|해결책
+source|근원
+species|종
+spirit|정신
+stage|무대
+standard|기준
+statement|진술
+status|지위
+steam|증기
+stress|스트레스
+structure|구조
+subject|과목
+substance|물질
+suggestion|제의
+surface|표면
+survey|설문조사
+symbol|상징
+target|표적
+theory|이론
+threat|위협
+tip|팁
+title|제목
+tour|관광
+trade|무역
+trend|유행
+trial|재판
+tribe|부족
+unit|단위
+vehicle|탈것
+version|판
+view|견해
+violence|폭력
+virtue|미덕
+volunteer|자원봉사자
+wage|임금
+welfare|복지
+witness|목격자
+absent|결석한
+absolute|절대적인
+abstract|추상적인
+academic|학문의
+accurate|틀림없는
+active|활동적인
+actual|실제의
+additional|추가의
+adult|성인의
+advanced|고급의
+aggressive|공격적인
+ambitious|야망 있는
+annual|연례의
+anxious|불안한
+apparent|명백한
+appropriate|적절한
+artificial|인공의
+automatic|자동의
+aware|알고 있는
+basic|기본적인
+brilliant|눈부신
+capable|유능한
+cautious|신중한
+chief|주요한
+civil|시민의
+classic|고전적인
+clever|영리한
+comfortable|편안한
+complex|복잡한
+confident|자신 있는
+conscious|의식하는
+constant|끊임없는
+convenient|편리한
+creative|창의적인
+critical|비판적인
+cruel|잔인한
+current|현재의
+daily|매일의
+definite|분명한
+dense|빽빽한
+dependent|의존하는
+desperate|절망적인
+digital|디지털의
+diligent|부지런한
+direct|직접적인
+domestic|국내의
+dramatic|극적인
+eager|열망하는
+economic|경제의
+educational|교육적인
+effective|효과적인
+efficient|효율적인
+elderly|연세 드신
+electric|전기의
+elegant|우아한
+emotional|감정적인
+enormous|막대한
+entire|전체의
+essential|필수적인
+eternal|영원한
+excellent|뛰어난
+exciting|흥미진진한
+exotic|이국적인
+external|외부의
+familiar|익숙한
+fashionable|유행하는
+fatal|치명적인
+fierce|사나운
+financial|재정의
+flexible|유연한
+formal|격식 차린
+fortunate|운이 좋은
+fragile|깨지기 쉬운
+frequent|잦은
+generous|관대한
+genuine|진품의
+grateful|감사하는
+gradual|점진적인
+harmful|해로운
+historic|역사적인
+hostile|적대적인
+humble|겸손한
+identical|동일한
+immediate|즉각적인
+immense|광대한
+independent|독립적인
+individual|개인의
+industrial|산업의
+inevitable|피할 수 없는
+innocent|순진한
+intelligent|지적인
+internal|내부의
+international|국제적인
+jealous|질투하는
+junior|손아래의
+keen|예리한
+legal|합법적인
+likely|~할 것 같은
+literary|문학의
+local|지역의
+logical|논리적인
+loyal|충성스러운
+major|주요 과목의
+mature|성숙한
+mental|정신의
+mere|단지 ~에 불과한
+minor|사소한
+modern|현대의
+moral|도덕적인
+mutual|상호의
+narrow|좁은
+national|국가의
+native|태어난 곳의
+necessary|불가결한
+negative|부정적인
+neutral|중립의
+normal|정상적인
+notable|주목할 만한
+numerous|수많은
+obvious|뻔한
+official|공식적인
+ordinary|평범한
+original|원래의
+overall|전반적인
+painful|고통스러운
+passive|수동적인
+peaceful|평화로운
+permanent|영구적인
+personal|개인적인
+physical|신체의
+pleasant|즐거운
+positive|긍정적인
+potential|잠재적인
+powerful|강력한
+practical|실용적인
+precious|귀중한
+previous|이전의
+primary|주된
+professional|전문적인
+prominent|두드러진
+proper|올바른
+rapid|급속한
+rare|드문
+rational|합리적인
+regular|규칙적인
+relative|상대적인
+reliable|믿을 만한
+religious|종교적인
+remarkable|놀랄 만한
+remote|외딴
+responsible|책임이 있는
+rough|거친
+royal|왕실의
+rural|시골의
+sacred|신성한
+scientific|과학적인
+secondary|이차적인
+secure|보장된
+sensible|분별 있는
+sensitive|민감한
+separate|분리된
+severe|가혹한
+similar|비슷한
+sincere|진심의
+social|사회적인
+solid|단단한
+specific|구체적인
+stable|안정된
+steady|꾸준한
+strict|엄격한
+sufficient|충족한
+suitable|알맞은
+superior|우수한
+temporary|임시의
+tender|상냥한
+thorough|철저한
+tough|힘든
+traditional|전통적인
+tropical|열대의
+typical|전형적인
+ultimate|궁극적인
+unique|독특한
+universal|보편적인
+urgent|긴급한
+vague|모호한
+valid|유효한
+valuable|값진
+various|다양한
+vast|끝없이 넓은
+visible|눈에 보이는
+vital|중대한
+vivid|생생한
+voluntary|자발적인
+willing|기꺼이 하는
+worldwide|전 세계의
+abroad|해외로
+actually|사실은
+apparently|겉보기에
+certainly|틀림없이
+clearly|분명히
+completely|완전히
+constantly|계속해서
+definitely|확실히
+directly|곧바로
+eventually|결국
+exactly|정확히
+extremely|극도로
+fortunately|다행히
+frequently|빈번히
+gradually|점차
+hardly|거의 ~않다
+immediately|즉시
+indeed|정말로
+lately|최근에
+meanwhile|그동안에
+merely|단지 ~일 뿐
+mostly|대부분
+naturally|자연스럽게
+nearly|하마터면
+nevertheless|그럼에도
+normally|평소에
+obviously|명백히
+otherwise|그렇지 않으면
+perfectly|완벽하게
+possibly|어쩌면
+probably|십중팔구
+properly|제대로
+rarely|좀처럼 ~않다
+recently|요즘
+seldom|드물게
+simply|간단히
+somewhat|어느 정도
+therefore|그러므로
+thus|이렇게 해서
+unfortunately|불행히도
+whenever|~할 때마다
+wherever|~하는 곳 어디든
+whether|~인지 아닌지
+unless|~하지 않는 한
+whereas|~인 반면
+despite|~에도 불구하고
+beyond|~너머
+toward|~을 향해
+within|~이내에
+throughout|~내내
+regarding|~에 관하여
+besides|~외에도`;
+
+function parse(raw, cat){
+  return raw.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [en,ko]=l.split('|');return {en,ko,cat};});
+}
+const BASE = [...parse(RAW_EL,'e'),...parse(RAW_MID,'m'),...parse(RAW_HI,'h')];
+let WORDS=[], N=0, N_EL=0, N_HI=0, N_MID=0, N_CUS=0;
+function buildWords(){
+  WORDS=[...BASE,...S.custom.map(c=>({en:c.en,ko:c.ko,cat:'c'}))].map((w,i)=>({...w,id:i}));
+  N=WORDS.length;
+  N_EL=WORDS.filter(w=>w.cat==='e').length; N_HI=WORDS.filter(w=>w.cat==='h').length;
+  N_MID=WORDS.filter(w=>w.cat==='m').length; N_CUS=WORDS.filter(w=>w.cat==='c').length;
+}
+const DAILY = 20, TEST_Q = 50, PASS = 40, REWARD = 50, GOAL = 1000, STAGE2_N = 10, V2 = '10,000원', V3 = '50,000원';
+
+/* ============ 저장 ============ */
+const KEY = 'dayeon-eng-v1';
+const defaults = () => ({pointer:0,sessions:{},words:{},coins:0,stage2:0,v1:0,final:0,custom:[],queue:[],pin:null,dataV:3,earned:0,log:[],qstats:{mc:0,short:0,retry:0},cardViews:0,tests:[],redeemed:[],coinName:'별코인',coinImg:null,name2:'2단계 코인',name3:'최종 코인',img2:null,img3:null});
+let S = (function(){ try{ const r=localStorage.getItem(KEY); if(r){ const o=JSON.parse(r); if(o.dataV===undefined) o.dataV=1; return Object.assign(defaults(),o); } }catch(e){} return defaults(); })();
+buildWords();
+/* ============ 함께 쓰는 저장소 (부모 · 아이 기기 공유) ============ */
+let DB=null, REMOTE=false, CAN_WRITE=true, OWNER=true, READY=false;
+let UNLOCKED=false, unlockTimer=null, PIN_NEXT='', pinErr='';
+function isParent(){ return OWNER&&(!S.pin||UNLOCKED); }
+const SYNC={err:'',live:false};
+const DOCS={progress:'app/progress',library:'app/library',settings:'app/settings'};
+const KEYS={
+  progress:['dataV','pointer','sessions','words','coins','stage2','v1','final','earned','log','qstats','cardViews','tests','redeemed','queue'],
+  library:['custom'],
+  settings:['coinName','name2','name3','coinImg','img2','img3','pin']
+};
+const lastSent={}, pending={}, chain={}; let flushTimer=null;
+function canon(v){
+  if(Array.isArray(v)) return '['+v.map(canon).join(',')+']';
+  if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';
+  return JSON.stringify(v===undefined?null:v);
+}
+function pickKeys(keys){ const o={}; keys.forEach(k=>{ o[k]=S[k]===undefined?null:S[k]; }); return JSON.parse(JSON.stringify(o)); }
+function flush(){
+  if(!REMOTE||!READY||!CAN_WRITE) return;
+  Object.keys(DOCS).forEach(name=>{
+    if(name!=='progress'&&!OWNER) return;
+    const data=pickKeys(KEYS[name]); const c=canon(data);
+    if(c===lastSent[name]) return;
+    lastSent[name]=c; pending[name]=(pending[name]||0)+1;
+    chain[name]=(chain[name]||Promise.resolve())
+      .then(()=>DB.doc(DOCS[name]).set(data))
+      .then(()=>{ SYNC.err=''; })
+      .catch(e=>{ lastSent[name]=null; SYNC.err=(e&&e.code)||'error'; })
+      .then(()=>{ pending[name]--; if(SYNC.err) softRender(); });
+  });
+}
+function save(){
+  if(S.log&&S.log.length>200) S.log=S.log.slice(-200);
+  if(S.tests&&S.tests.length>300) S.tests=S.tests.slice(-300);
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  if(REMOTE&&READY){ clearTimeout(flushTimer); flushTimer=setTimeout(flush,500); }
+}
+function softRender(){
+  if(!READY) return;
+  if(modal) return;
+  if(view==='test'&&T&&!T.result) return;
+  const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')) return;
+  render();
+}
+function onRemote(name,snap){
+  if((pending[name]||0)>0||(snap.metadata&&snap.metadata.hasPendingWrites)) return;
+  if(!snap.exists) return;
+  const d=snap.data()||{}; const c=canon(d);
+  if(c===lastSent[name]) return;
+  lastSent[name]=c;
+  KEYS[name].forEach(k=>{ if(k in d) S[k]=JSON.parse(JSON.stringify(d[k])); });
+  if(name==='library') buildWords();
+  if(name==='progress'){ if(!('dataV' in d)) S.dataV=1; if(migrateData()) save(); }
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  softRender();
+}
+function syncBanner(){
+  if(!READY) return '';
+  if(REMOTE&&!CAN_WRITE) return `<div class="note bad">이 계정은 기록을 저장할 수 없어요. 부모님께 공유 권한을 바꿔 달라고 해 주세요. 지금 기록은 이 기기에만 남아요.</div>`;
+  if(SYNC.err) return `<div class="note bad">저장소에 연결하지 못했어요. 인터넷을 확인해 주세요. 기록은 이 기기에 먼저 저장돼요.</div>`;
+  return '';
+}
+function syncLabel(){
+  if(!REMOTE) return '저장 위치: 이 기기에만 저장돼요 (공유 안 됨). 리포트 맨 아래 「저장소 연결」에서 연결하면 같은 기록을 함께 써요.';
+  return OWNER?'저장 위치: 함께 쓰는 저장소. 아이 기기와 같은 기록이에요.':'저장 위치: 함께 쓰는 저장소.';
+}
+async function hashPin(p){
+  try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('doyu:'+p)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  catch(e){ let n=0; const s='doyu:'+p; for(let i=0;i<s.length;i++) n=(n*31+s.charCodeAt(i))|0; return 'x'+n; }
+}
+function relock(){ UNLOCKED=false; clearTimeout(unlockTimer); if(READY) softRender(); }
+function unlock(){ UNLOCKED=true; clearTimeout(unlockTimer); unlockTimer=setTimeout(relock,10*60*1000); }
+function pinModal(){
+  return `<div class="scrim" data-act="modal-bg"><div class="modal" role="dialog" aria-modal="true"><h3>부모님 PIN</h3><p class="sub">숫자 4자리를 입력해 주세요.</p>
+  <input class="ans" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">
+  ${pinErr?`<p style="color:var(--bad);font-weight:700">${esc(pinErr)}</p>`:''}
+  <button class="btn" data-act="pin-ok">열기</button><button class="btn line" data-act="modal-close">취소</button></div></div>`;
+}
+async function tryPin(){
+  const el=document.getElementById('pin'); const v=el?el.value.trim():'';
+  if(!/^\d{4}$/.test(v)){ pinErr='숫자 4자리를 입력해 주세요.'; modal=pinModal(); render(); return; }
+  if((await hashPin(v))!==S.pin){ pinErr='PIN이 맞지 않아요.'; modal=pinModal(); render(); return; }
+  pinErr=''; unlock(); modal=null;
+  const n=PIN_NEXT; PIN_NEXT='';
+  if(n==='report'){ view='report'; render(); }
+  else if(n==='r2'||n==='r3'){ render(); onAct('redeem',{dataset:{k:n==='r3'?3:2}}); }
+  else render();
+}
+const OLD_ELEM=385, OLD_CUS_BASE=724, V2_BASE=974, SHIFT3=225;
+function migrateData(){
+  const v0=S.dataV||1; if(v0>=3) return false;
+  const remap=f=>{
+    const w={}; Object.keys(S.words||{}).forEach(k=>{ const n=f(+k); if(n>=0) w[n]=S.words[k]; }); S.words=w;
+    S.queue=(S.queue||[]).map(f).filter(x=>x>=0);
+    Object.keys(S.sessions||{}).forEach(d=>{ const s=S.sessions[d]; s.ids=(s.ids||[]).map(f).filter(x=>x>=0); });
+  };
+  if(v0<2) remap(id=>id<OLD_ELEM?-1:(id<OLD_CUS_BASE?id-OLD_ELEM:V2_BASE+(id-OLD_CUS_BASE)));
+  remap(id=>id+SHIFT3);
+  S.pointer=0;
+  const t=todayStr(), s=S.sessions[t];
+  if(s){
+    if(!s.studied&&!s.rewarded) delete S.sessions[t];
+    else if(s.ids.length<DAILY){
+      let g=0; while(s.ids.length<DAILY&&g++<N*2){ const id=S.pointer%N; S.pointer=(S.pointer+1)%N; if(!s.ids.includes(id)) s.ids.push(id); }
+      s.studied=false;
+    }
+  }
+  S.dataV=3; return true;
+}
+/* ===== 웹 버전: Firebase(Firestore) 연결 ===== */
+const WEB=true;
+const CONN_KEY='doyu-conn-v1';
+const FB_URL='https://www.gstatic.com/firebasejs/10.12.2/';
+let CONN=null, SETUPMSG='', SETUPERR=false, CONNMSG='';
+function loadConn(){ try{ const o=JSON.parse(localStorage.getItem(CONN_KEY)); return o&&typeof o==='object'?o:null; }catch(e){ return null; } }
+function b64e(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+function b64d(t){ return JSON.parse(decodeURIComponent(escape(atob(t)))); }
+function randCode(){
+  const al='abcdefghjkmnpqrstuvwxyz23456789'; const a=new Uint8Array(16);
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  return Array.from(a).map(x=>al[x%al.length]).join('');
+}
+function parseFbConfig(t){
+  t=String(t||'');
+  const get=k=>{ const m=new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']').exec(t); return m?m[1].trim():''; };
+  const c={apiKey:get('apiKey'),authDomain:get('authDomain'),projectId:get('projectId'),storageBucket:get('storageBucket'),messagingSenderId:get('messagingSenderId'),appId:get('appId')};
+  if(!c.apiKey||!c.projectId) return null;
+  Object.keys(c).forEach(k=>{ if(!c[k]) delete c[k]; });
+  return c;
+}
+function connCode(o){ return 'DOYUCONN1:'+b64e({c:o.c,f:o.f}); }
+function parseConnCode(t){
+  const m=/DOYUCONN1:([A-Za-z0-9+\/=]+)/.exec(String(t||'').replace(/\s+/g,'')); if(!m) return null;
+  try{ const o=b64d(m[1]); if(o&&o.c&&o.c.apiKey&&o.c.projectId&&/^[A-Za-z0-9]{8,40}$/.test(o.f||'')) return {c:o.c,f:o.f}; }catch(e){}
+  return null;
+}
+function setupView(){
+  const msg=SETUPMSG?`<p style="font-weight:700;color:var(${SETUPERR?'--bad':'--ok'})" role="alert">${esc(SETUPMSG)}</p>`:'';
+  return `<div class="top"><div class="brand">도유 <b>영단어</b></div></div>
+  <p class="sub">기록을 부모님 폰과 도유폰이 함께 쓰려면 저장소에 연결해야 해요. 이 설정은 폰마다 한 번만 하면 돼요.</p>
+  ${msg}
+  <section class="card"><h2>1. 도유폰: 연결 코드 붙여 넣기</h2>
+    <p class="sub">부모님 폰의 리포트 맨 아래에 있는 「연결 코드」를 복사해 붙여 넣으세요.</p>
+    <textarea id="cc" class="upin" rows="3" style="width:100%;min-height:72px;padding:8px" placeholder="DOYUCONN1:..."></textarea>
+    <button class="btn" data-act="setup-code">연결하기</button></section>
+  <section class="card"><h2>2. 부모님 폰: 처음 한 번만 설정</h2>
+    <p class="sub">Firebase 콘솔에서 복사한 firebaseConfig를 붙여 넣으세요. 안내서의 5단계에서 복사한 내용이에요.</p>
+    <textarea id="fbcfg" class="upin" rows="6" style="width:100%;min-height:120px;padding:8px" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, ... };"></textarea>
+    <div class="field"><label for="famcode">우리 가족 코드 (영문·숫자 8~40자)</label>
+      <input type="text" id="famcode" maxlength="40" value="${esc(randCode())}" autocomplete="off" autocapitalize="off">
+      <p class="sub">다른 사람에게 알려 주지 마세요. 이 코드가 우리 가족 기록의 열쇠예요.</p></div>
+    <button class="btn" data-act="setup-fb">연결하기</button></section>
+  <section class="card"><h2>저장소 없이 써 볼래요</h2>
+    <p class="sub">이 기기에만 기록이 저장돼요. 나중에 연결할 수 있어요.</p>
+    <button class="btn line" data-act="setup-local">이 기기에서만 쓰기</button></section>`;
+}
+function connCard(){
+  if(!CONN||!CONN.c) return `<section class="card"><h2>저장소 연결</h2><p class="sub">지금은 이 기기에만 저장돼요 (공유 안 됨).</p><button class="btn ghost" data-act="conn-setup">저장소 연결하기</button></section>`;
+  return `<section class="card"><h2>저장소 연결 · 연결 코드</h2>
+    <p class="sub">도유폰에서 처음 열 때 이 코드를 붙여 넣으면 같은 기록을 써요. 가족에게만 보내세요.</p>
+    <textarea id="ccout" class="upin" readonly rows="3" style="width:100%;min-height:72px;padding:8px;word-break:break-all">${esc(connCode(CONN))}</textarea>
+    <button class="btn ghost" data-act="conn-copy">연결 코드 복사</button>
+    ${CONNMSG?`<p style="font-weight:700;color:var(--ok)" role="status">${esc(CONNMSG)}</p>`:''}
+    <button class="btn line" data-act="conn-off">이 기기 연결 끊기</button></section>`;
+}
+function webAct(act,el){
+  if(act==='setup-code'){
+    const o=parseConnCode((document.getElementById('cc')||{}).value);
+    if(!o){ SETUPMSG='연결 코드가 맞지 않아요. DOYUCONN1: 으로 시작하는 코드 전체를 붙여 넣어 주세요.'; SETUPERR=true; render(); return; }
+    localStorage.setItem(CONN_KEY,JSON.stringify(o)); SETUP=false; SETUPMSG=''; boot();
+  } else if(act==='setup-fb'){
+    const c=parseFbConfig((document.getElementById('fbcfg')||{}).value);
+    const f=((document.getElementById('famcode')||{}).value||'').trim();
+    if(!c){ SETUPMSG='firebaseConfig를 읽지 못했어요. apiKey와 projectId가 들어 있는 부분까지 전부 복사해 주세요.'; SETUPERR=true; render(); return; }
+    if(!/^[A-Za-z0-9]{8,40}$/.test(f)){ SETUPMSG='가족 코드는 영문과 숫자 8~40자로 정해 주세요.'; SETUPERR=true; render(); return; }
+    localStorage.setItem(CONN_KEY,JSON.stringify({c,f})); SETUP=false; SETUPMSG=''; boot();
+  } else if(act==='setup-local'){
+    localStorage.setItem(CONN_KEY,JSON.stringify({local:true})); SETUP=false; SETUPMSG=''; boot();
+  } else if(act==='conn-setup'){
+    localStorage.removeItem(CONN_KEY); location.reload();
+  } else if(act==='conn-copy'){
+    const t=document.getElementById('ccout'); const txt=connCode(CONN);
+    const done=()=>{ CONNMSG='복사했어요. 도유폰에 붙여 넣으세요.'; render(); };
+    const fb=()=>{ try{ t.focus(); t.select(); t.setSelectionRange(0,txt.length); document.execCommand('copy'); done(); }catch(e){ CONNMSG='코드 칸을 길게 눌러 전체 선택한 뒤 복사해 주세요.'; render(); } };
+    try{ navigator.clipboard.writeText(txt).then(done,fb); }catch(e){ fb(); }
+  } else if(act==='conn-off'){
+    openModal('<h3>이 기기의 연결을 끊을까요?</h3><p class="sub">저장소의 기록은 그대로 있어요. 이 기기는 다시 연결 코드를 입력해야 해요.</p><button class="btn danger" data-act="conn-off-ok">연결 끊기</button><button class="btn line" data-act="modal-close">취소</button>');
+  } else if(act==='conn-off-ok'){
+    localStorage.removeItem(CONN_KEY); location.reload();
+  }
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const e=document.createElement('script'); e.src=src; e.onload=res; e.onerror=()=>rej(new Error('script')); document.head.appendChild(e); }); }
+async function attach(){
+  try{
+    if(!window.firebase||!window.firebase.firestore){ await loadScript(FB_URL+'firebase-app-compat.js'); await loadScript(FB_URL+'firebase-firestore-compat.js'); }
+    if(!firebase.apps.length) firebase.initializeApp(CONN.c);
+    const fs=firebase.firestore();
+    DB={doc:p=>fs.doc('families/'+CONN.f+'/'+p)};
+    REMOTE=true; OWNER=true; CAN_WRITE=true;
+    const waits=Object.keys(DOCS).map(name=>new Promise(res=>{
+      let done=false; const fin=()=>{ if(!done){ done=true; res(); } };
+      try{
+        DB.doc(DOCS[name]).onSnapshot(snap=>{ onRemote(name,snap); if(!snap.metadata||!snap.metadata.fromCache) fin(); },
+          err=>{ SYNC.err=(err&&err.code)||'error'; fin(); });
+      }catch(e){ fin(); }
+    }));
+    await Promise.race([Promise.all(waits),new Promise(r=>setTimeout(r,10000))]);
+  }catch(e){ SYNC.err='offline'; }
+}
+async function boot(){
+  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+  CONN=loadConn();
+  if(!CONN){ SETUP=true; READY=false; render(); return; }
+  READY=false; render();
+  if(CONN.c&&CONN.f) await attach();
+  if(!REMOTE) OWNER=true;
+  migrateData();
+  READY=true; ensureToday(); save(); if(REMOTE) flush(); render();
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) flush(); });
+window.addEventListener('pagehide',flush);
+
+
+/* ============ 유틸 ============ */
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = (a,n)=>shuffle(a).slice(0,n);
+const fmt = n=>Number(n).toLocaleString('ko-KR');
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function prettyDate(s){const [y,m,d]=s.split('-');return `${+m}월 ${+d}일`;}
+function ensureToday(){
+  const t=todayStr();
+  if(!S.sessions[t]){
+    const ids=[];
+    while(S.queue.length&&ids.length<DAILY){ const q=S.queue.shift(); if(q<N&&!ids.includes(q)) ids.push(q); }
+    let guard=0; while(ids.length<DAILY&&guard++<N*2){ const id=S.pointer%N; S.pointer=(S.pointer+1)%N; if(!ids.includes(id)) ids.push(id); }
+    S.sessions[t]={ids,studied:false,rewarded:false,best:0};
+    save();
+  }
+  return S.sessions[t];
+}
+function stat(id){ return S.words[id] || (S.words[id]={seen:0,c:0,w:0,a:0}); }
+function level(id){
+  const w=S.words[id]; if(!w||!w.seen) return 'unseen';
+  if(w.c>=3) return 'perfect'; if(w.c>=1) return 'almost'; return 'new';
+}
+const LEVEL_KO={perfect:'완벽히 앎',almost:'거의 앎',new:'처음 배움',unseen:'아직 안 봄'};
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+
+/* ============ 아이콘 ============ */
+const I={
+  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  test:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
+  coin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10c0-1.5 6-1.5 6 0s-6 2-6 4 6 1.5 6 0"/></svg>',
+  report:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  spk:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>'
+};
+function nm(t){ return t===3?S.name3:t===2?S.name2:S.coinName; }
+function cimg(t){ return t===3?S.img3:t===2?S.img2:S.coinImg; }
+function coinIcon(sz,t=1){
+  const img=cimg(t);
+  if(img) return `<img class="coinimg" src="${img}" width="${sz}" height="${sz}" alt="">`;
+  const f=t===3?'var(--coin3)':t===2?'var(--coin2)':'var(--coin)';
+  const e=t===3?'var(--coin3-edge)':t===2?'var(--coin2-edge)':'var(--coin-edge)';
+  const ink=t===1?'var(--coin-ink)':'#fff';
+  const mark=t===2?`<text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" font-family="sans-serif" style="fill:${ink}">2</text>`
+    :`<path d="M20 10.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z" style="fill:${ink}" opacity=".9"/>`;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" style="fill:${f};stroke:${e}" stroke-width="3"/><circle cx="20" cy="20" r="12.5" fill="none" style="stroke:${e}" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity=".6"/>${mark}</svg>`;
+}
+
+/* ============ 상태 ============ */
+let view='home';           // home | study | test | coins | report
+let study={i:0,flip:false};
+let T=null;                // 진행 중 테스트
+let modal=null;
+let SETUP=false;
+
+/* ============ 문제 생성 ============ */
+function sameMeaning(id){ const ko=WORDS[id].ko; return WORDS.filter(w=>w.ko===ko).map(w=>w.en); }
+function mkMC(id){
+  const w=WORDS[id]; const dir=Math.random()<.5?'en2ko':'ko2en';
+  const seen=new Set([w.ko]); const dis=[];
+  for(const x of shuffle(WORDS)){ if(dis.length>=3) break; if(seen.has(x.ko)) continue; seen.add(x.ko); dis.push(x); }
+  const opts=shuffle([w,...dis]);
+  if(dir==='en2ko') return {id,type:'mc',dir,prompt:w.en,options:opts.map(o=>o.ko),answer:w.ko,accept:[w.ko]};
+  return {id,type:'mc',dir,prompt:w.ko,options:opts.map(o=>o.en),answer:w.en,accept:sameMeaning(id)};
+}
+function mask(en){ return en.split(' ').map(p=>p[0]+(p.length>1?' '+Array(p.length-1).fill('_').join(' '):'')).join('    '); }
+function mkShort(id){
+  const w=WORDS[id];
+  return {id,type:'short',prompt:w.ko,hint:mask(w.en),answer:w.en,accept:sameMeaning(id)};
+}
+function buildTest(){
+  const ses=ensureToday(); const today=ses.ids;
+  let qs=[]; today.forEach(id=>{qs.push(mkMC(id));qs.push(mkShort(id));});
+  const todaySet=new Set(today);
+  let review=Object.keys(S.words).map(Number).filter(id=>S.words[id].seen&&!todaySet.has(id));
+  const src=review.length>=10?pick(review,10):pick(today,10);
+  src.forEach((id,i)=>qs.push(i%2?mkShort(id):mkMC(id)));
+  return shuffle(qs);
+}
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+function grade(q,given){
+  if(given==null||given==='') return false;
+  if(q.type==='mc') return q.accept.includes(given);
+  return q.accept.some(a=>norm(a)===norm(given));
+}
+
+/* ============ 단어 업로드 (엑셀 · 사진 · PDF) ============ */
+const HAN=/[가-힣]/;
+const EN_OK=/^[A-Za-z][A-Za-z' .\/\-]{0,38}$/;
+const HEAD_EN=new Set(['english','word','words','vocabulary','vocab','영어','단어']);
+const HEAD_KO=new Set(['뜻','한글','의미','한국어','해석','영어','단어']);
+const POS_TAIL=/\s*[\[(]\s*(n|v|adj|adv|prep|conj|pron)\.?\s*[\])]\s*$|\s+(n|v|adj|adv|prep|conj|pron)\.\s*$/i;
+let UP={rows:null,busy:false,msg:'',done:''};
+let SAMPLE=null, IMGMAX=0;
+(async()=>{ try{ SAMPLE=(await window.claude?.use?.('sample'))||null; if(SAMPLE){ const l=await SAMPLE.limits(); IMGMAX=l.images?l.images.maxCount:0; } }catch(e){} if(view==='report'&&!UP.busy) render(); })();
+
+function pairFromText(s){
+  s=String(s||'').replace(/\s+/g,' ').trim();
+  if(!s||!HAN.test(s)||!/[A-Za-z]/.test(s)) return null;
+  const hi=s.search(HAN), li=s.search(/[A-Za-z]/); let en,ko;
+  if(li<hi){ en=s.slice(li,hi); ko=s.slice(hi); } else { ko=s.slice(hi,li); en=s.slice(li); }
+  en=en.replace(/[:=,|\-–—\s]+$/,'').replace(POS_TAIL,'');
+  return {en,ko};
+}
+function pairFromCells(cells){
+  const c=cells.map(x=>String(x==null?'':x).trim()).filter(Boolean);
+  const en=c.find(x=>!HAN.test(x)&&EN_OK.test(x));
+  const ko=c.find(x=>HAN.test(x));
+  if(en&&ko) return {en,ko};
+  return pairFromText(c.join(' '));
+}
+function cleanRows(rows){
+  const seen=new Set(), out=[];
+  rows.forEach(r=>{
+    if(!r) return;
+    const en=String(r.en||'').replace(/\s+/g,' ').trim().replace(/[.,;:]+$/,'');
+    let ko=String(r.ko||'').replace(/\s+/g,' ').trim().replace(/^[:=,|\-–—.\s]+/,'').replace(/^(n|v|adj|adv|prep|conj|pron)\.\s*/i,'').slice(0,40);
+    if(!EN_OK.test(en)||!ko) return;
+    if(HEAD_EN.has(en.toLowerCase())||HEAD_KO.has(ko)) return;
+    const k=en.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({en,ko});
+  });
+  return out.slice(0,600);
+}
+async function decodeText(file){
+  const buf=await file.arrayBuffer(); let t=new TextDecoder('utf-8').decode(buf);
+  if(t.includes(String.fromCharCode(65533))){ try{ t=new TextDecoder('euc-kr').decode(buf); }catch(e){} }
+  return t.replace(/^﻿/,'');
+}
+async function readTextFile(file){
+  const t=await decodeText(file);
+  return t.split(/\r?\n/).map(l=>pairFromCells(l.split(/[\t,;]/)));
+}
+async function readSheet(file){
+  if(typeof XLSX==='undefined') throw new Error('엑셀 읽기를 불러오지 못했어요. 파일을 CSV로 저장해서 올려 주세요.');
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}); const out=[];
+  wb.SheetNames.forEach(n=>{ XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}).forEach(r=>out.push(pairFromCells(r))); });
+  return out;
+}
+function setMsg(m){ UP.msg=m; render(); }
+const OCR_PROMPT='첨부한 이미지는 영어 단어장(영어 단어와 한국어 뜻)입니다. 이미지에 보이는 모든 영어 단어 또는 짧은 표현과 한국어 뜻을 읽어서, JSON 배열만 답하세요. 형식 예: [{"en":"apple","ko":"사과"}]. 한국어 뜻이 적혀 있지 않은 단어는 가장 흔한 뜻을 짧게(한두 단어) 채우세요. 읽을 수 없는 항목은 빼고, 같은 단어는 한 번만 쓰세요. 설명 없이 JSON만 출력하세요.';
+async function ocrImages(blobs){
+  if(!SAMPLE||!IMGMAX) throw new Error('사진 읽기는 이 화면에서 쓸 수 없어요. 엑셀로 올려 주세요.');
+  const size=Math.max(1,Math.min(IMGMAX,4)); let all=[];
+  for(let i=0;i<blobs.length;i+=size){
+    setMsg(`Claude가 사진을 읽는 중… (${Math.min(i+size,blobs.length)} / ${blobs.length})`);
+    const out=await SAMPLE.json(OCR_PROMPT,{images:blobs.slice(i,i+size),cache:false});
+    if(Array.isArray(out)) all=all.concat(out.map(o=>({en:o&&o.en,ko:o&&o.ko})));
+  }
+  return all;
+}
+async function readPdf(file){
+  const buf=await file.arrayBuffer(); let doc=null; const lines=[];
+  if(typeof pdfjsLib!=='undefined'){
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      doc=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;
+      const n=Math.min(doc.numPages,40);
+      for(let p=1;p<=n;p++){
+        setMsg(`PDF ${p} / ${n}쪽 읽는 중…`);
+        const tc=await (await doc.getPage(p)).getTextContent(); const ys=[];
+        tc.items.forEach(it=>{
+          if(!it.str||!it.str.trim()) return;
+          const y=it.transform[5], x=it.transform[4];
+          let r=ys.find(q=>Math.abs(q.y-y)<=3); if(!r){ r={y,items:[]}; ys.push(r); }
+          r.items.push({x,s:it.str});
+        });
+        ys.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ')));
+      }
+    }catch(e){ doc=null; }
+  }
+  const rows=lines.map(pairFromText).filter(Boolean);
+  if(cleanRows(rows).length>=3) return rows;
+  if(!SAMPLE||!IMGMAX||!doc) throw new Error('이 PDF에서 단어를 찾지 못했어요. 엑셀이나 사진으로 올려 주세요.');
+  const blobs=[]; const n=Math.min(doc.numPages,8);
+  for(let p=1;p<=n;p++){
+    setMsg(`PDF ${p} / ${n}쪽을 사진으로 바꾸는 중…`);
+    const page=await doc.getPage(p); const vp=page.getViewport({scale:1.6});
+    const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    blobs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)));
+  }
+  return ocrImages(blobs);
+}
+function errCopy(e){
+  const m={not_granted:'Claude 사용을 허용하지 않아 사진을 읽을 수 없어요.',rate_limited:'잠시 뒤에 다시 시도해 주세요.',image_rejected:'이 이미지를 읽을 수 없어요. 다른 사진으로 올려 주세요.',invalid_json:'사진에서 단어를 정리하지 못했어요. 더 또렷한 사진으로 다시 올려 주세요.',session_expired:'다시 로그인한 뒤 시도해 주세요.'};
+  if(e&&m[e.code]) return m[e.code];
+  if(e instanceof Error&&e.message) return e.message;
+  return '파일을 읽지 못했어요. 다시 시도해 주세요.';
+}
+async function handleFile(file){
+  UP={rows:null,busy:true,msg:'파일을 읽는 중…',done:''}; render();
+  try{
+    const n=file.name.toLowerCase(); let rows;
+    if(/\.(xlsx|xls)$/.test(n)) rows=await readSheet(file);
+    else if(/\.(csv|txt)$/.test(n)) rows=await readTextFile(file);
+    else if(/\.pdf$/.test(n)||file.type==='application/pdf') rows=await readPdf(file);
+    else if((file.type||'').startsWith('image/')) rows=await ocrImages([file]);
+    else throw new Error('엑셀(.xlsx, .csv), 사진, PDF 파일만 올릴 수 있어요.');
+    rows=cleanRows(rows);
+    if(!rows.length) throw new Error('영어 단어와 뜻을 찾지 못했어요. 영어와 한글 뜻이 함께 있는 파일인지 확인해 주세요.');
+    UP={rows,busy:false,msg:'',done:''};
+  }catch(e){ UP={rows:null,busy:false,msg:errCopy(e),done:''}; }
+  render();
+}
+function addRows(rows){
+  const idx=new Map(WORDS.map(w=>[w.en.toLowerCase(),w.id]));
+  let added=0, queued=0, skipped=0;
+  rows.forEach(r=>{
+    const en=String(r.en||'').trim(), ko=String(r.ko||'').trim(); if(!en||!ko) return;
+    const k=en.toLowerCase();
+    if(idx.has(k)){ const id=idx.get(k); if(!(S.words[id]&&S.words[id].seen)&&!S.queue.includes(id)){ S.queue.push(id); queued++; } else skipped++; return; }
+    S.custom.push({en,ko}); const id=BASE.length+S.custom.length-1; idx.set(k,id); S.queue.push(id); added++;
+  });
+  buildWords();
+  const ses=ensureToday(); let today=false;
+  if(!ses.studied&&S.queue.length){
+    const q=S.queue.slice(), ids=[], displaced=[];
+    while(q.length&&ids.length<DAILY){ const x=q.shift(); if(!ids.includes(x)) ids.push(x); }
+    ses.ids.forEach(o=>{ if(ids.length<DAILY&&!ids.includes(o)) ids.push(o); else if(!ids.includes(o)) displaced.push(o); });
+    ses.ids=ids; S.queue=[...q,...displaced]; today=true;
+  }
+  save();
+  return {added,queued,skipped,today};
+}
+function uploadCard(){
+  let body='';
+  if(UP.busy){
+    body=`<p class="sub" role="status">${esc(UP.msg)}</p>`;
+  } else if(UP.rows){
+    body=`<p class="sub">틀린 글자는 고치고, 필요 없는 줄은 ×로 지운 뒤 추가하세요.</p>
+    <div class="uplist">${UP.rows.map((r,i)=>`<div class="up-row"><input class="upin" id="up-en-${i}" data-i="${i}" data-f="en" value="${esc(r.en)}" aria-label="영어"><input class="upin" id="up-ko-${i}" data-i="${i}" data-f="ko" value="${esc(r.ko)}" aria-label="뜻"><button class="icon-btn" data-act="up-del" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}</div>
+    <div class="row"><button class="btn" data-act="up-add">${UP.rows.length}개 추가하기</button><button class="btn line" data-act="up-cancel">취소</button></div>`;
+  } else {
+    body=`<p class="sub">엑셀(.xlsx, .csv)이나 글자가 들어 있는 PDF로 단어를 올리면 영어와 뜻을 읽어 와요. 올린 단어는 다음 학습에 가장 먼저 나와요.</p>
+    ${UP.done?`<p class="chip ok" style="align-self:flex-start;white-space:normal">${esc(UP.done)}</p>`:''}
+    ${UP.msg?`<p style="color:var(--bad);font-weight:700">${esc(UP.msg)}</p>`:''}
+    <label class="btn" for="upfile">파일 선택 (엑셀 · PDF)</label>
+    <input type="file" id="upfile" class="vh" accept=".xlsx,.xls,.csv,.txt,.pdf,application/pdf">
+    <p class="sub">엑셀·CSV는 첫 칸에 영어, 둘째 칸에 뜻을 적어요. 사진이나 스캔 PDF 읽기는 Claude 안의 앱에서만 쓸 수 있어요.</p>`;
+  }
+  return `<section class="card"><h2>내 단어 올리기 <small>${N_CUS?`올린 단어 ${N_CUS}개`:''}</small></h2>${body}</section>`;
+}
+
+/* ============ 렌더 ============ */
+const app=document.getElementById('app');
+function header(){
+  return `<div class="top"><div class="brand">도유 <b>영단어</b></div>
+  <button class="coinchip num" data-act="tab" data-t="coins" aria-label="${esc(S.coinName)} ${fmt(S.coins)}개">${coinIcon(26)}<span>${fmt(S.coins)}</span></button></div>`;
+}
+function tabs(){
+  const t=[['home','오늘',I.home],['test','테스트',I.test],['coins',esc(S.coinName),I.coin],['report','리포트',I.report]];
+  const cur=view==='study'?'home':view;
+  return `<div class="tabs"><nav>${t.map(([k,l,ic])=>`<button class="tab" data-act="tab" data-t="${k}" ${cur===k?'aria-current="page"':''}>${ic}<span>${l}</span></button>`).join('')}</nav></div>`;
+}
+function render(){
+  if(SETUP&&typeof setupView==='function'){ app.innerHTML=setupView(); document.getElementById('modal').innerHTML=''; return; }
+  if(!READY){ app.innerHTML='<section class="card" style="margin-top:40vh;text-align:center" role="status"><h2>불러오는 중…</h2><p class="sub">저장된 기록을 확인하고 있어요.</p></section>'; return; }
+  let body='';
+  if(view==='home') body=viewHome();
+  else if(view==='study') body=viewStudy();
+  else if(view==='test') body=viewTest();
+  else if(view==='coins') body=viewCoins();
+  else body=viewReport();
+  app.innerHTML=header()+syncBanner()+body+tabs();
+  document.getElementById('modal').innerHTML=modal||'';
+  { const pe=document.getElementById('pin'); if(pe) pe.focus(); }
+  if(view==='test'&&T&&!T.result){ const a=document.getElementById('ans'); if(a&&!('ontouchstart' in window)) a.focus(); }
+}
+
+/* --- 홈 --- */
+function viewHome(){
+  const ses=ensureToday(); const day=Object.keys(S.sessions).length;
+  const seen=Object.values(S.words).filter(w=>w.seen).length;
+  const pct=Math.round(seen/N*100);
+  const list=ses.ids.map(id=>{const w=WORDS[id];return `<div class="w"><span class="dot ${level(id)}" title="${LEVEL_KO[level(id)]}"></span><div><span class="en">${esc(w.en)}</span> <span class="ko">${esc(w.ko)}</span></div><button class="icon-btn" data-act="speak" data-w="${id}" aria-label="${esc(w.en)} 듣기">${I.spk}</button></div>`;}).join('');
+  return `
+  <section class="card">
+    <p class="eyebrow num">DAY ${day} · ${prettyDate(todayStr())}</p>
+    <h1 class="title">오늘의 단어 ${DAILY}개,<br>테스트 통과하고 ${REWARD} ${esc(S.coinName)} 받기</h1>
+    <div class="step ${ses.studied?'done':''}">
+      <div class="n">${ses.studied?'✓':'1'}</div>
+      <div><b>단어 ${DAILY}개 익히기</b><span class="sub">카드를 넘기며 듣고 따라 읽어요</span></div>
+      <button class="btn ${ses.studied?'ghost':''}" data-act="study-start">${ses.studied?'다시 보기':'시작'}</button>
+    </div>
+    <div class="divider"></div>
+    <div class="step ${ses.rewarded?'done':''}">
+      <div class="n">${ses.rewarded?'✓':'2'}</div>
+      <div><b>${TEST_Q}문제 테스트</b><span class="sub">${ses.rewarded?`오늘 보상 받음 · 최고 ${ses.best}점`:`${PASS}문제 이상 맞히면 통과`}</span></div>
+      <button class="btn ${ses.studied?'':'ghost'}" data-act="tab" data-t="test" ${ses.studied?'':'disabled'}>${ses.rewarded?'다시 풀기':'도전'}</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>전체 진행 <small class="num">${seen} / ${N}개</small></h2>
+    <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+    <p class="sub">${GOAL/REWARD}일 통과하면 ${fmt(GOAL)} ${esc(S.coinName)}가 모여 ${esc(S.name2)} 1개를 받고(${V2} 상품권), ${esc(S.name2)} ${STAGE2_N}개를 모으면 ${V3} 상품권을 더 받아요.</p>
+  </section>
+  <section class="card">
+    <h2>오늘 배울 단어</h2>
+    <div class="words">${list}</div>
+  </section>`;
+}
+
+/* --- 학습(카드) --- */
+function startStudy(){ study={i:0,flip:false}; view='study'; markSeen(); render(); }
+function markSeen(){ const ses=ensureToday(); const id=ses.ids[study.i]; const s=stat(id); if(!s.seen){s.seen=1;} S.cardViews++; save(); }
+function viewStudy(){
+  const ses=ensureToday(); const id=ses.ids[study.i]; const w=WORDS[id]; const last=study.i===ses.ids.length-1;
+  return `
+  <section class="card">
+    <h2>단어 익히기 <small class="num">${study.i+1} / ${ses.ids.length}</small></h2>
+    <div class="track"><div class="fill" style="width:${(study.i+1)/ses.ids.length*100}%"></div></div>
+  </section>
+  <button class="flash" data-act="flip" aria-label="카드 뒤집기">
+    <span class="en">${esc(w.en)}</span>
+    <span class="ko">${study.flip?esc(w.ko):''}</span>
+    <span class="hint">${study.flip?'':'카드를 누르면 뜻이 나와요'}</span>
+  </button>
+  <div class="row">
+    <button class="btn ghost" data-act="speak" data-w="${id}">${I.spk} 듣기</button>
+    <button class="btn line" data-act="study-prev" ${study.i===0?'disabled':''}>이전</button>
+    ${last?`<button class="btn" data-act="study-finish">학습 완료</button>`:`<button class="btn" data-act="study-next">다음</button>`}
+  </div>
+  <button class="btn line block" data-act="tab" data-t="home">나가기</button>`;
+}
+
+/* --- 테스트 --- */
+function viewTest(){
+  const ses=ensureToday();
+  if(T&&T.result) return viewResult();
+  if(T) return viewQuestion();
+  if(!ses.studied){
+    return `<section class="card"><h2>먼저 단어를 익혀요</h2><p class="sub">오늘의 단어 ${DAILY}개를 학습하면 테스트가 열려요.</p><button class="btn" data-act="study-start">단어 익히기</button></section>`;
+  }
+  return `<section class="card">
+    <p class="eyebrow">TEST</p>
+    <h1 class="title">${TEST_Q}문제 혼합 테스트</h1>
+    <div class="words">
+      <div class="w" style="grid-template-columns:1fr auto"><span>객관식 (뜻 고르기 · 단어 고르기)</span><b class="num">25문제</b></div>
+      <div class="w" style="grid-template-columns:1fr auto"><span>주관식 (철자 쓰기)</span><b class="num">25문제</b></div>
+      <div class="w" style="grid-template-columns:1fr auto"><span>통과 점수</span><b class="num">${PASS}점 이상</b></div>
+      <div class="w" style="grid-template-columns:1fr auto"><span>통과 보상</span><b class="num">${REWARD} ${esc(S.coinName)}</b></div>
+    </div>
+    <p class="sub">${ses.rewarded?'오늘 보상은 이미 받았어요. 다시 풀어도 연습으로만 기록돼요.':'보상은 하루에 한 번 받을 수 있어요. 오늘 단어 20개와 지난 단어가 섞여 나와요.'}</p>
+    <button class="btn block" data-act="test-start">테스트 시작</button>
+  </section>`;
+}
+function viewQuestion(){
+  const q=T.qs[T.i]; const ans=T.answers[T.i]; const last=T.i===T.qs.length-1;
+  const kind=q.type==='mc'?(q.dir==='en2ko'?'뜻 고르기':'단어 고르기'):'철자 쓰기';
+  let input='';
+  if(q.type==='mc'){
+    input=`<div class="opts">${q.options.map((o,k)=>`<button class="opt ${ans===o?'sel':''}" data-act="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+  } else {
+    input=`<p class="mask" aria-label="힌트">${esc(q.hint)}</p>
+      <input class="ans" id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어로 써요" value="${esc(ans||'')}">`;
+  }
+  return `
+  <section class="card">
+    <h2>${T.mode==='retry'?'오답 다시 풀기':'테스트'} <small class="num">${T.i+1} / ${T.qs.length}</small></h2>
+    <div class="track"><div class="fill" style="width:${(T.i+1)/T.qs.length*100}%"></div></div>
+  </section>
+  <section class="card">
+    <div class="q-kind"><span class="chip">${kind}</span><span class="chip">${q.type==='mc'?'객관식':'주관식'}</span></div>
+    <div class="q-prompt">${esc(q.prompt)}</div>
+    ${q.type==='mc'&&q.dir==='en2ko'?`<div style="text-align:center"><button class="icon-btn" style="display:inline-grid" data-act="speak-text" data-s="${esc(q.prompt)}" aria-label="듣기">${I.spk}</button></div>`:''}
+    ${input}
+  </section>
+  <div class="row">
+    <button class="btn line" data-act="test-prev" ${T.i===0?'disabled':''}>이전</button>
+    <button class="btn" data-act="test-next">${last?'결과 보기':'다음'}</button>
+  </div>`;
+}
+function viewResult(){
+  const r=T.result;
+  if(T.mode==='retry'){
+    return `<section class="card" style="text-align:center">
+      <p class="eyebrow">오답 다시 풀기</p>
+      <div class="score num">${r.score}<small style="font-size:24px;color:var(--ink2)"> / ${T.qs.length}</small></div>
+      <p>${r.score===T.qs.length?'모두 맞혔어요!':'틀린 문제는 아래에서 다시 확인해요.'}</p>
+    </section>${wrongList()}
+    <div class="row">${r.wrong.length?`<button class="btn ghost" data-act="retry-wrong">다시 풀기</button>`:''}<button class="btn" data-act="tab" data-t="home">홈으로</button></div>`;
+  }
+  return `<section class="card" style="text-align:center;align-items:center">
+      <p class="eyebrow">${r.passed?'통과!':'아쉬워요'}</p>
+      <div class="score num">${r.score}<small style="font-size:24px;color:var(--ink2)"> / ${TEST_Q}</small></div>
+      ${r.awarded?`<div class="bigcoin pop">${coinIcon(72)}<span class="chip coin">+${REWARD} ${esc(S.coinName)}</span>${r.s2gain?`<span class="chip ok">${fmt(GOAL)} 달성! ${esc(S.name2)} +${r.s2gain}</span>`:''}${r.fgain?`<span class="chip ok">${esc(S.name3)} +${r.fgain}</span>`:''}</div>`
+        :r.passed?`<p class="sub">오늘 보상은 이미 받았어요.</p>`
+        :`<p>${PASS}점 이상이면 통과예요. ${PASS-r.score}문제만 더 맞히면 돼요.</p>`}
+    </section>${wrongList()}
+    <div class="row">
+      ${r.wrong.length?`<button class="btn ghost" data-act="retry-wrong">오답 다시 풀기</button>`:''}
+      <button class="btn line" data-act="test-start">새 문제로 다시</button>
+      <button class="btn" data-act="tab" data-t="home">홈으로</button>
+    </div>`;
+}
+function wrongList(){
+  const r=T.result; if(!r.wrong.length) return '';
+  return `<section class="card"><h2>틀린 문제 <small class="num">${r.wrong.length}개</small></h2>
+  ${r.wrong.map(i=>{const q=T.qs[i];const g=T.answers[i];const w=WORDS[q.id];
+    return `<div class="wrong"><span>${esc(q.type==='mc'&&q.dir==='en2ko'?q.prompt:w.ko)} ${q.type==='mc'&&q.dir==='en2ko'?`<span class="sub">${esc(w.ko)}</span>`:''}</span><span class="a">${esc(q.answer)}</span><span class="g">내 답: ${g?esc(g):'(비워둠)'}</span></div>`;}).join('')}
+  </section>`;
+}
+
+/* --- 코인 --- */
+function viewCoins(){
+  const n=S.coinName; const pct=Math.min(100,S.coins/GOAL*100);
+  const log=S.log.slice().reverse().slice(0,12).map(l=>`<div><span>${prettyDate(l.date)} · ${esc(l.note)}</span><b class="num ${(l.amt<0||l.neg)?'minus':'plus'}">${l.txt||((l.amt>0?'+':'')+fmt(l.amt))}</b></div>`).join('');
+  const red=S.redeemed.slice().reverse().map(r=>`<div><span>${prettyDate(r.date)} · ${esc(r.label||'20,000원')} 상품권 교환</span><b class="chip ok">완료</b></div>`).join('');
+  return `
+  <section class="card">
+    <div class="bigcoin">${coinIcon(88)}<div class="amt num">${fmt(S.coins)}</div><div class="sub">모은 ${esc(n)}</div></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${S.coins}"><div class="fill gold" style="width:${pct}%"></div></div>
+    <div style="display:flex;justify-content:space-between" class="sub num"><span>0</span><span>${fmt(S.coins)} / ${fmt(GOAL)}</span></div>
+    <p class="sub">테스트에 통과하면 하루 ${REWARD} ${esc(n)}. ${fmt(GOAL)}개를 채우면 ${esc(S.name2)} 1개로 적립돼요.</p>
+  </section>
+  <section class="card">
+    <h2>상품권으로 바꾸기</h2>
+    <div class="catrow">${coinIcon(44,2)}<div class="t"><b>${esc(S.name2)}</b><span>1개 받을 때마다 ${V2} 상품권 · ${STAGE2_N}개를 모으면 ${V3} 추가</span></div><span class="p num">${S.stage2} / ${STAGE2_N}</span></div>
+    <div class="track"><div class="fill" style="width:${S.stage2/STAGE2_N*100}%"></div></div>
+    ${isParent()?`<button class="btn block" data-act="redeem" data-k="2" ${S.v1>=1?'':'disabled'}>${V2} 상품권 받기 · 받을 수 있는 상품권 ${S.v1}개</button>`:OWNER?`<button class="btn block" data-act="pin-open" data-n="r2" ${S.v1>=1?'':'disabled'}>부모님 PIN으로 ${V2} 상품권 받기 · ${S.v1}개</button>`:`<p class="sub">받을 수 있는 ${V2} 상품권 <b class="num">${S.v1}개</b> · 부모님께 보여 주고 받아요</p>`}
+    <div class="divider"></div>
+    <div class="catrow">${coinIcon(44,3)}<div class="t"><b>${esc(S.name3)}</b><span>${esc(S.name2)} ${STAGE2_N}개를 모으면 1개 · ${V3} 상품권</span></div><span class="p num">${S.final}개</span></div>
+    ${isParent()?`<button class="btn block" data-act="redeem" data-k="3" ${S.final>=1?'':'disabled'}>${V3} 상품권 받기 · 받을 수 있는 상품권 ${S.final}개</button>`:OWNER?`<button class="btn block" data-act="pin-open" data-n="r3" ${S.final>=1?'':'disabled'}>부모님 PIN으로 ${V3} 상품권 받기 · ${S.final}개</button>`:`<p class="sub">받을 수 있는 ${V3} 상품권 <b class="num">${S.final}개</b> · 부모님께 보여 주고 받아요</p>`}
+  </section>
+  <section class="card"><h2>받은 기록</h2><div class="log">${log||'<p class="empty">아직 기록이 없어요. 오늘 테스트에 도전해 보세요.</p>'}</div></section>
+  ${red?`<section class="card"><h2>상품권 교환 기록</h2><div class="log">${red}</div></section>`:''}`;
+}
+
+/* --- 부모 리포트 --- */
+function viewReport(){
+  const vals=Object.entries(S.words).filter(([,w])=>w.seen);
+  const seen=vals.length;
+  const counts={perfect:0,almost:0,new:0,unseen:0};
+  WORDS.forEach(w=>counts[level(w.id)]++);
+  const perfect=counts.perfect;
+  const pc=(a,b)=>b?Math.round(a/b*100):0;
+  const seenH=WORDS.filter(w=>w.cat==='h'&&level(w.id)!=='unseen').length;
+  const seenE=WORDS.filter(w=>w.cat==='e'&&level(w.id)!=='unseen').length;
+  const seenM=WORDS.filter(w=>w.cat==='m'&&level(w.id)!=='unseen').length;
+  const seenC=WORDS.filter(w=>w.cat==='c'&&level(w.id)!=='unseen').length;
+  const qs=S.qstats; const qt=qs.mc+qs.short+qs.retry;
+  const mPct=k=>qt?Math.round(qs[k]/qt*100):0;
+  const days=Object.keys(S.sessions).length;
+  const passed=S.tests.filter(t=>t.passed&&t.mode!=='retry').length;
+  const normal=S.tests.filter(t=>t.mode!=='retry');
+  const avg=normal.length?Math.round(normal.reduce((a,t)=>a+t.score,0)/normal.length*10)/10:0;
+  const mostly=qs.short<qs.mc?'주관식(철자 쓰기) 연습은 적은 편이에요.':qs.mc<qs.short?'객관식 연습은 적은 편이에요.':'객관식과 주관식을 고르게 풀었어요.';
+  const recent=normal.slice().reverse().slice(0,6).map(t=>`<div><span>${prettyDate(t.date)}</span><span class="num"><b>${t.score}</b> / ${TEST_Q} <span class="chip ${t.passed?'ok':''}">${t.passed?'통과':'미통과'}</span></span></div>`).join('');
+  const seg=(pct,col)=>pct>0?`<i style="width:${pct}%;background:${col}"></i>`:'';
+  return `
+  <h1 class="brand" style="font-size:24px">도유공부 <b>부모 리포트</b></h1>
+  <p class="sub">${esc(syncLabel())}</p>
+  <div class="two">
+    <section class="card bigstat"><span class="lab">한 번이라도 공부한 단어</span><span class="v num">${seen}<small> / ${N}개</small></span><span class="sub">전체의 ${pc(seen,N)}%</span></section>
+    <section class="card bigstat"><span class="lab">완벽히 아는 단어</span><span class="v num">${perfect}<small> 개</small></span><span class="sub">공부한 단어의 ${pc(perfect,seen)}% · 전체의 ${(perfect/N*100).toFixed(1)}%</span></section>
+  </div>
+  <section class="card">
+    <h2>어떤 단어를 외우나요 <small>영단어 ${N}개 · 초등 심화 + 중학 필수 + 심화${N_CUS?' + 내 단어':''}</small></h2>
+    <div class="catrow"><span class="tag">초등</span><div class="t"><b>초등 심화 단어 ${N_EL}개</b><span>감정·직업·장소·동작·꾸미는 말·자연·생각</span></div><span class="p num">${pc(seenE,N_EL)}%</span></div>
+    <div class="track"><div class="fill" style="width:${pc(seenE,N_EL)}%"></div></div>
+    <div class="catrow"><span class="tag mid">필수</span><div class="t"><b>중학 필수 단어 ${N_MID}개</b><span>동사·명사·형용사·부사·전치사·접속사</span></div><span class="p num">${pc(seenM,N_MID)}%</span></div>
+    <div class="track"><div class="fill" style="width:${pc(seenM,N_MID)}%"></div></div>
+    <div class="catrow"><span class="tag adv">심화</span><div class="t"><b>중학 심화 단어 ${N_HI}개</b><span>고난도 동사·추상 명사·형용사·부사·접속어</span></div><span class="p num">${pc(seenH,N_HI)}%</span></div>
+    <div class="track"><div class="fill" style="width:${pc(seenH,N_HI)}%"></div></div>
+    ${N_CUS?`<div class="catrow"><span class="tag mine">내 단어</span><div class="t"><b>직접 올린 단어 ${N_CUS}개</b><span>엑셀·PDF로 추가</span></div><span class="p num">${pc(seenC,N_CUS)}%</span></div>
+    <div class="track"><div class="fill" style="width:${pc(seenC,N_CUS)}%"></div></div>`:''}
+    <p class="sub">막대 = 한 번이라도 공부한 비율. 하루 ${DAILY}개씩 새 단어가 나와요.</p>
+  </section>
+  <section class="card">
+    <h2>지금 단어 상태 <small>전체 ${N}개를 한 줄로</small></h2>
+    <div class="stack" role="img" aria-label="완벽히 앎 ${counts.perfect}, 거의 앎 ${counts.almost}, 처음 배움 ${counts.new}, 아직 안 봄 ${counts.unseen}">
+      ${seg(counts.perfect/N*100,'var(--c1)')}${seg(counts.almost/N*100,'var(--c2)')}${seg(counts.new/N*100,'var(--c3)')}${seg(counts.unseen/N*100,'var(--c4)')}
+    </div>
+    <div class="stat4">
+      ${[['perfect','--c1'],['almost','--c2'],['new','--c3'],['unseen','--c4']].map(([k,c])=>`<div><span class="lab"><i class="sw" style="background:var(${c})"></i>${LEVEL_KO[k]}</span><span class="big num">${counts[k]}</span><span class="pc num">${pc(counts[k],N)}%</span></div>`).join('')}
+    </div>
+  </section>
+  <section class="card">
+    <h2>어떻게 공부했나요 <small>푼 문제 ${fmt(qt)}개 기준</small></h2>
+    <div class="stack" role="img" aria-label="객관식 ${mPct('mc')}%, 주관식 ${mPct('short')}%, 오답 다시 풀기 ${mPct('retry')}%">
+      ${seg(mPct('mc'),'var(--m1)')}${seg(mPct('short'),'var(--m2)')}${seg(mPct('retry'),'var(--m3)')}
+    </div>
+    <div class="legend">
+      <div><i class="sw" style="background:var(--m1)"></i>객관식 <b class="num">${mPct('mc')}%</b></div>
+      <div><i class="sw" style="background:var(--m2)"></i>주관식 <b class="num">${mPct('short')}%</b></div>
+      <div><i class="sw" style="background:var(--m3)"></i>오답 다시 풀기 <b class="num">${mPct('retry')}%</b></div>
+      <div><i class="sw" style="background:var(--track)"></i>단어 카드 <b class="num">${fmt(S.cardViews)}번 봄</b></div>
+    </div>
+    <p class="sub">${qt?`학습 ${days}일째, 테스트 통과 ${passed}회, 평균 ${avg}점. ${mostly}`:'아직 푼 문제가 없어요. 첫 테스트를 풀면 여기에 쌓여요.'}${qs.retry?` 오답 다시 풀기도 ${qs.retry}문제 했어요.`:''}</p>
+  </section>
+  <section class="card"><h2>최근 테스트</h2><div class="log">${recent||'<p class="empty">아직 테스트 기록이 없어요.</p>'}</div></section>
+  ${OWNER&&!isParent()?`<section class="card"><h2>부모님 기능</h2><p class="sub">단어 올리기, 코인 설정, 상품권 교환은 PIN을 입력해야 열려요.</p><button class="btn" data-act="pin-open" data-n="report">PIN 입력</button></section>`:''}
+  ${isParent()?uploadCard():''}
+  ${isParent()?`<section class="card">
+    <h2>설정</h2>
+    ${[1,2,3].map(t=>`<div class="field"><label for="cname${t}">${t===1?'1단계 코인':t===2?'2단계 코인':'최종 코인'} 이름·이미지</label>
+      <input type="text" id="cname${t}" maxlength="8" value="${esc(nm(t))}">
+      <div style="display:flex;align-items:center;gap:12px">${coinIcon(44,t)}<input type="file" id="cfile${t}" accept="image/*" style="min-width:0;flex:1"></div>
+      ${cimg(t)?`<button class="btn line" data-act="coin-reset" data-t="${t}">기본 아이콘으로 되돌리기</button>`:''}</div>`).join('')}
+    <div class="field"><label for="newpin">부모님 PIN (숫자 4자리)</label>
+      <p class="sub">${S.pin?'PIN이 설정돼 있어요. 앱을 새로 열면 잠겨 있고, 10분 뒤 자동으로 다시 잠겨요.':'PIN을 정하면 아이 화면에서 상품권 교환과 설정이 잠겨요.'}</p>
+      <input type="password" id="newpin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="새 PIN 4자리">
+      <button class="btn ghost" data-act="pin-set">${S.pin?'PIN 바꾸기':'PIN 설정'}</button>
+      ${S.pin?`<button class="btn line" data-act="pin-lock">지금 잠그기</button><button class="btn line" data-act="pin-off">PIN 끄기</button>`:''}
+    </div>
+    <button class="btn danger" data-act="reset-ask">모든 기록 지우기</button>
+  </section>`:''}
+  ${isParent()?backupCard():''}
+  ${isParent()&&typeof connCard==='function'?connCard():''}`;
+}
+
+/* ============ 기록 백업 · 옮기기 ============ */
+let BK={code:'',msg:'',ok:false,pend:null};
+function bkEncode(){ return 'DOYU1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+function bkDecode(t){
+  t=String(t||'').replace(/\s+/g,'');
+  const m=/DOYU1:([A-Za-z0-9+\/=]+)/.exec(t);
+  if(!m) throw new Error('기록 코드가 아니에요. DOYU1: 로 시작하는 코드를 붙여 넣어 주세요.');
+  let o; try{ o=JSON.parse(decodeURIComponent(escape(atob(m[1])))); }catch(e){ throw new Error('코드가 중간에 잘렸어요. 처음부터 끝까지 전부 복사했는지 확인해 주세요.'); }
+  if(!o||typeof o!=='object'||!('words' in o)||!('sessions' in o)) throw new Error('기록 형식이 맞지 않아요.');
+  return o;
+}
+function bkApply(o){
+  const n=Object.assign(defaults(),o); if(n.dataV===undefined) n.dataV=1;
+  S=n; buildWords(); migrateData(); ensureToday(); save();
+}
+function bkCopy(){
+  const t=document.getElementById('bkout'); const txt=BK.code;
+  const done=()=>{ BK.msg='복사했어요. 새 앱에서 붙여 넣으세요.'; BK.ok=true; render(); };
+  const fb=()=>{ try{ t.focus(); t.select(); t.setSelectionRange(0,txt.length); document.execCommand('copy'); done(); }catch(e){ BK.msg='코드 칸을 길게 눌러 전체 선택한 뒤 복사해 주세요.'; BK.ok=false; render(); } };
+  try{ navigator.clipboard.writeText(txt).then(done,fb); }catch(e){ fb(); }
+}
+function backupCard(){
+  return `<section class="card"><h2>기록 백업 · 옮기기</h2>
+    <p class="sub">기록을 코드 하나로 만들어 다른 앱에 붙여 넣을 수 있어요. 앱을 새 주소로 옮길 때 쓰세요.</p>
+    <button class="btn ghost" data-act="bk-make">내 기록 코드 만들기</button>
+    ${BK.code?`<textarea id="bkout" class="upin" readonly rows="4" style="width:100%;min-height:96px;padding:8px;word-break:break-all">${esc(BK.code)}</textarea><button class="btn line" data-act="bk-copy">코드 복사</button>`:''}
+    <textarea id="bkin" class="upin" rows="3" style="width:100%;min-height:72px;padding:8px" placeholder="받은 기록 코드를 여기에 붙여 넣기"></textarea>
+    <button class="btn ghost" data-act="bk-load">이 코드로 기록 가져오기</button>
+    ${BK.msg?`<p style="font-weight:700;color:var(${BK.ok?'--ok':'--bad'})" role="status">${esc(BK.msg)}</p>`:''}
+  </section>`;
+}
+
+/* ============ 동작 ============ */
+function openModal(html){ modal=`<div class="scrim" data-act="modal-bg"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`; render(); }
+function closeModal(){ modal=null; render(); }
+
+function saveAnswerFromInput(){
+  const a=document.getElementById('ans');
+  if(a&&T&&!T.result) T.answers[T.i]=a.value;
+}
+function roll(){
+  let s2=0,f=0;
+  while(S.coins>=GOAL){
+    S.coins-=GOAL; S.stage2++; S.v1++; s2++;
+    S.log.push({date:todayStr(),amt:0,txt:'+1',note:`${fmt(GOAL)} ${S.coinName} 달성 → ${S.name2}`});
+    if(S.stage2>=STAGE2_N){ S.stage2-=STAGE2_N; S.final++; f++; S.log.push({date:todayStr(),amt:0,txt:'+1',note:`${S.name2} ${STAGE2_N}개 달성 → ${S.name3}`}); }
+  }
+  return [s2,f];
+}
+function finishTest(){
+  saveAnswerFromInput();
+  const ses=ensureToday();
+  let score=0; const wrong=[];
+  T.qs.forEach((q,i)=>{
+    const ok=grade(q,T.answers[i]); const s=stat(q.id); s.a++;
+    if(ok){score++; s.c++; } else { s.w++; s.c=Math.max(0,s.c-1); wrong.push(i); }
+    s.seen=1;
+    if(T.mode==='retry') S.qstats.retry++; else S.qstats[q.type]++;
+  });
+  const passed=T.mode==='retry'?false:score>=PASS;
+  let awarded=false, s2gain=0, fgain=0;
+  if(T.mode!=='retry'){
+    ses.best=Math.max(ses.best||0,score);
+    if(passed&&!ses.rewarded){ ses.rewarded=true; S.coins+=REWARD; S.earned+=REWARD; S.log.push({date:todayStr(),amt:REWARD,note:`테스트 통과 ${score}점`}); awarded=true; [s2gain,fgain]=roll(); }
+  }
+  S.tests.push({date:todayStr(),score,passed,mode:T.mode});
+  T.result={score,passed,awarded,wrong,s2gain,fgain};
+  save(); render();
+}
+function startTest(){
+  T={qs:buildTest(),i:0,answers:[],mode:'normal',result:null};
+  view='test'; render(); window.scrollTo(0,0);
+}
+function startRetry(){
+  const r=T.result; const qs=r.wrong.map(i=>{const q=T.qs[i]; return q.type==='mc'?mkMC(q.id):mkShort(q.id);});
+  T={qs:shuffle(qs),i:0,answers:[],mode:'retry',result:null};
+  render(); window.scrollTo(0,0);
+}
+
+function onAct(act,el){
+  switch(act){
+    case 'tab': view=el.dataset.t; if(view!=='test'&&T&&T.result) T=null; window.scrollTo(0,0); render(); break;
+    case 'speak': speak(WORDS[+el.dataset.w].en); break;
+    case 'speak-text': speak(el.dataset.s); break;
+    case 'study-start': startStudy(); window.scrollTo(0,0); break;
+    case 'flip': study.flip=!study.flip; render(); break;
+    case 'study-next': { const ses=ensureToday(); if(study.i<ses.ids.length-1){study.i++;study.flip=false;markSeen();render();} break; }
+    case 'study-prev': if(study.i>0){study.i--;study.flip=false;render();} break;
+    case 'study-finish': { const ses=ensureToday(); ses.studied=true; save(); view='home'; render(); window.scrollTo(0,0); openModal(`<h3>학습 완료!</h3><p class="sub">이제 ${TEST_Q}문제 테스트에 도전해 보세요.</p><button class="btn" data-act="go-test">테스트 하러 가기</button><button class="btn line" data-act="modal-close">나중에</button>`); break; }
+    case 'go-test': modal=null; view='test'; render(); break;
+    case 'modal-close': closeModal(); break;
+    case 'test-start': startTest(); break;
+    case 'opt': { const q=T.qs[T.i]; T.answers[T.i]=q.options[+el.dataset.k]; render(); break; }
+    case 'test-prev': saveAnswerFromInput(); if(T.i>0){T.i--;render();} break;
+    case 'test-next': saveAnswerFromInput(); if(T.i<T.qs.length-1){T.i++;render();window.scrollTo(0,0);} else finishTest(); break;
+    case 'retry-wrong': startRetry(); break;
+    case 'redeem': { const k=+el.dataset.k; const v=k===3?V3:V2; openModal(`<h3>${v} 상품권으로 바꿀까요?</h3><p class="sub">${k===3?`${esc(S.name3)} 보너스`:`${esc(S.name2)}로 받은`} 상품권 1개를 교환해요.</p><button class="btn" data-act="redeem-ok" data-k="${k}">바꾸기</button><button class="btn line" data-act="modal-close">취소</button>`); break; }
+    case 'redeem-ok': { const k=+el.dataset.k; const v=k===3?V3:V2;
+      if(k===3){ if(S.final<1) break; S.final-=1; } else { if(S.v1<1) break; S.v1-=1; }
+      S.log.push({date:todayStr(),amt:0,neg:true,txt:'−1',note:`${nm(k)} → ${v} 상품권`}); S.redeemed.push({date:todayStr(),label:v}); save();
+      modal=`<div class="scrim" data-act="modal-bg"><div class="modal"><div class="bigcoin pop">${coinIcon(80,k)}</div><h3>상품권 교환 완료!</h3><p class="sub">${prettyDate(todayStr())} · ${v} 상품권<br>이 화면을 부모님께 보여 주세요.</p><button class="btn" data-act="modal-close">확인</button></div></div>`; render(); break; }
+    case 'up-del': UP.rows.splice(+el.dataset.i,1); if(!UP.rows.length) UP.rows=null; render(); break;
+    case 'up-cancel': UP={rows:null,busy:false,msg:'',done:''}; render(); break;
+    case 'up-add': { const r=addRows(UP.rows||[]); UP={rows:null,busy:false,msg:'',done:`${r.added}개를 새로 추가했어요${r.queued?`, 이미 있는 단어 ${r.queued}개는 먼저 나오게 했어요`:''}${r.skipped?`, 이미 공부한 ${r.skipped}개는 건너뛰었어요`:''}. ${r.today?'오늘 단어에 바로 반영했어요.':'내일 학습부터 먼저 나와요.'}`}; render(); break; }
+    case 'coin-reset': { const t=+el.dataset.t; S[t===1?'coinImg':'img'+t]=null; save(); render(); break; }
+    case 'reset-ask': openModal(`<h3>모든 기록을 지울까요?</h3><p class="sub">학습 기록, ${esc(S.coinName)}, 테스트 결과가 모두 사라져요.</p><button class="btn danger" data-act="reset-ok">지우기</button><button class="btn line" data-act="modal-close">취소</button>`); break;
+    case 'reset-ok': S=defaults(); save(); T=null; modal=null; view='home'; render(); break;
+    case 'pin-open': PIN_NEXT=el.dataset.n||''; pinErr=''; modal=pinModal(); render(); break;
+    case 'pin-ok': tryPin(); break;
+    case 'pin-lock': relock(); render(); break;
+    case 'pin-off': S.pin=null; save(); render(); break;
+    case 'pin-set': (async()=>{ const v=(document.getElementById('newpin')||{}).value||''; if(!/^\d{4}$/.test(v.trim())){ UP.msg=''; modal=`<div class="scrim" data-act="modal-bg"><div class="modal"><h3>PIN은 숫자 4자리예요</h3><button class="btn" data-act="modal-close">확인</button></div></div>`; render(); return; } S.pin=await hashPin(v.trim()); unlock(); save(); render(); })(); break;
+    case 'bk-make': BK.code=bkEncode(); BK.msg='아래 코드를 전부 복사해서 새 앱에 붙여 넣으세요.'; BK.ok=true; render(); break;
+    case 'bk-copy': bkCopy(); break;
+    case 'bk-load': { const bi=document.getElementById('bkin'); try{ const o=bkDecode(bi?bi.value:''); BK.pend=o; const d=Object.keys(o.sessions||{}).length; openModal(`<h3>이 기록으로 바꿀까요?</h3><p class="sub">학습 ${d}일째, 코인 ${fmt(o.coins||0)}개 기록이에요. 지금 이 앱의 기록은 이 기록으로 바뀌어요.</p><button class="btn" data-act="bk-load-ok">가져오기</button><button class="btn line" data-act="modal-close">취소</button>`); }catch(err){ BK.msg=err.message; BK.ok=false; render(); } break; }
+    case 'bk-load-ok': if(BK.pend){ bkApply(BK.pend); BK.pend=null; BK.code=''; BK.msg='기록을 가져왔어요.'; BK.ok=true; } modal=null; view='home'; render(); break;
+    case 'modal-bg': break;
+    default: if(typeof webAct==='function') webAct(act,el);
+  }
+}
+document.addEventListener('click',e=>{
+  const bg=e.target.closest('.scrim'); const inModal=e.target.closest('.modal');
+  if(bg&&!inModal){ closeModal(); return; }
+  const el=e.target.closest('[data-act]'); if(!el||el.disabled) return;
+  onAct(el.dataset.act,el);
+});
+document.addEventListener('input',e=>{ const t=e.target; if(t.classList&&t.classList.contains('upin')&&UP.rows&&UP.rows[+t.dataset.i]) UP.rows[+t.dataset.i][t.dataset.f]=t.value; });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='ans'){ e.preventDefault(); onAct('test-next'); }
+  if(e.key==='Enter'&&e.target.id==='pin'){ e.preventDefault(); tryPin(); }
+});
+const DEFNAME={1:'별코인',2:'2단계 코인',3:'최종 코인'};
+document.addEventListener('change',e=>{
+  if(e.target.id==='upfile'){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) handleFile(f); return; }
+  const m=/^(cname|cfile)([123])$/.exec(e.target.id||''); if(!m) return; const t=+m[2];
+  const nk=t===1?'coinName':'name'+t, ik=t===1?'coinImg':'img'+t;
+  if(m[1]==='cname'){ S[nk]=(e.target.value.trim()||DEFNAME[t]).slice(0,8); save(); render(); }
+  else if(e.target.files&&e.target.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{ const img=new Image(); img.onload=()=>{
+      const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
+      const r=Math.min(img.width,img.height); g.drawImage(img,(img.width-r)/2,(img.height-r)/2,r,r,0,0,128,128);
+      S[ik]=c.toDataURL('image/png'); save(); render(); }; img.src=fr.result; };
+    fr.readAsDataURL(e.target.files[0]);
+  }
+});
+boot();
+</script>
+
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "도유 영단어",
+  "short_name": "도유영단어",
+  "description": "하루 20개 영단어와 50문제 테스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF5D9",
+  "theme_color": "#FFF5D9",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
