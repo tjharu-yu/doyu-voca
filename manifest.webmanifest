@@ -1,6 +1,6 @@
 {
-  "name": "도유 영단어",
-  "short_name": "도유영단어",
+  "name": "킹커비를 찾아서",
+  "short_name": "킹커비를 찾아서",
   "description": "하루 20개 영단어와 50문제 테스트",
   "lang": "ko",
   "start_url": "./",
