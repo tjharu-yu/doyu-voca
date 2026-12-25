@@ -1,0 +1,16 @@
+{
+  "name": "킹커비를 찾아서",
+  "short_name": "킹커비를 찾아서",
+  "description": "하루 20개 영단어와 50문제 테스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF6F1",
+  "theme_color": "#EEF6F1",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
