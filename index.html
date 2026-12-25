@@ -14,7 +14,7 @@
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
 /* Layout: 모바일 한 칼럼 앱. 위에 코인 칩 헤더, 가운데 화면, 아래 고정 탭바. 크림 바탕 + 보라 포인트 + 금색 코인. */
 :root{
@@ -180,7 +180,9 @@ label.btn{cursor:pointer}
   --track:#DCEAE2;
   --c1:#1B7F63; --c2:#5DBB9B; --c3:#AEDFCB; --c4:#E1EDE6;
   --m1:#1B7F63; --m2:#D9917A; --m3:#E2B24A;
+  --serif:'Noto Serif KR','Batang','Nanum Myeongjo',Georgia,serif;
 }
+.brand,.title,.card h2,.q-prompt,.score,.bigstat .v,.modal h3,.flash .en,.bigcoin .amt,.stat4 .big,.catrow .p{font-family:var(--serif)}
 .card{border-radius:6px;box-shadow:0 1px 0 rgba(30,58,50,.05)}
 .btn{border-radius:4px;letter-spacing:.01em}
 .chip,.tag{border-radius:3px}
@@ -194,10 +196,7 @@ label.btn{cursor:pointer}
 .tab{border-radius:4px}
 .upin,.field input[type=text],.note{border-radius:3px}
 .eyebrow{letter-spacing:.14em}
-body{word-break:keep-all;overflow-wrap:break-word}
-.title{font-size:22px;line-height:1.4}
-.title span{display:inline-block}
-.sub{line-height:1.55}
+.wrong .a{font-family:var(--serif)}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}.fill{transition:none}}
 @media (max-width:360px){.stat4{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 </style>
@@ -1949,7 +1948,7 @@ function viewHome(){
   return `
   <section class="card">
     <p class="eyebrow num">DAY ${day} · ${prettyDate(todayStr())}</p>
-    <h1 class="title"><span>오늘의 단어 ${DAILY}개 · 어휘 ${PV_DAILY}개,</span><br><span>테스트 통과하고</span> <span>${REWARD} ${esc(S.coinName)} 받기</span></h1>
+    <h1 class="title">오늘의 단어 ${DAILY}개 · 어휘 ${PV_DAILY}개,<br>테스트 통과하고 ${REWARD} ${esc(S.coinName)} 받기</h1>
     <div class="step ${ses.studied?'done':''}">
       <div class="n">${ses.studied?'✓':'1'}</div>
       <div><b>단어 ${DAILY}개 + 어휘 ${PV_DAILY}개 익히기</b><span class="sub">카드를 넘기며 듣고 따라 읽어요</span></div>
