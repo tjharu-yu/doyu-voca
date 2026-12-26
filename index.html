@@ -14,7 +14,7 @@
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* Layout: 모바일 한 칼럼 앱. 위에 코인 칩 헤더, 가운데 화면, 아래 고정 탭바. 크림 바탕 + 보라 포인트 + 금색 코인. */
 :root{
@@ -164,7 +164,7 @@ label.btn{cursor:pointer}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
   padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));z-index:5}
-.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:12px;font-weight:700;color:var(--ink2)}
 .tab[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
 
@@ -180,9 +180,7 @@ label.btn{cursor:pointer}
   --track:#DCEAE2;
   --c1:#1B7F63; --c2:#5DBB9B; --c3:#AEDFCB; --c4:#E1EDE6;
   --m1:#1B7F63; --m2:#D9917A; --m3:#E2B24A;
-  --serif:'Noto Serif KR','Batang','Nanum Myeongjo',Georgia,serif;
 }
-.brand,.title,.card h2,.q-prompt,.score,.bigstat .v,.modal h3,.flash .en,.bigcoin .amt,.stat4 .big,.catrow .p{font-family:var(--serif)}
 .card{border-radius:6px;box-shadow:0 1px 0 rgba(30,58,50,.05)}
 .btn{border-radius:4px;letter-spacing:.01em}
 .chip,.tag{border-radius:3px}
@@ -196,7 +194,19 @@ label.btn{cursor:pointer}
 .tab{border-radius:4px}
 .upin,.field input[type=text],.note{border-radius:3px}
 .eyebrow{letter-spacing:.14em}
-.wrong .a{font-family:var(--serif)}
+body{word-break:keep-all;overflow-wrap:break-word}
+.title{font-size:22px;line-height:1.4}
+.title span{display:inline-block}
+.sub{line-height:1.55}
+.wn{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.wn:first-child{border-top:0}
+.wn .ex{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.5}
+.wn .acts{display:flex;gap:8px;align-items:center}
+.wn .btn{min-height:36px;padding:0 12px;font-size:13px}
+.pvrow{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.pvrow:first-child{border-top:0}
+.pvhd{display:flex;justify-content:space-between;align-items:center}
+.pvrow .upin{width:100%}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}.fill{transition:none}}
 @media (max-width:360px){.stat4{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 </style>
@@ -1416,19 +1426,21 @@ function parse(raw, cat){
 const BASE = [...parse(RAW_EL,'e'),...parse(RAW_MID,'m'),...parse(RAW_HI,'h')];
 let WORDS=[], N=0, N_EL=0, N_HI=0, N_MID=0, N_CUS=0;
 function buildWords(){
+  PV=PV_BASE.concat(Array.isArray(S.pvc)?S.pvc:[]);
   WORDS=[...BASE,...S.custom.map(c=>({en:c.en,ko:c.ko,cat:'c'}))].map((w,i)=>({...w,id:i}));
   N=WORDS.length;
   N_EL=WORDS.filter(w=>w.cat==='e').length; N_HI=WORDS.filter(w=>w.cat==='h').length;
   N_MID=WORDS.filter(w=>w.cat==='m').length; N_CUS=WORDS.filter(w=>w.cat==='c').length;
 }
 /* 구동사 어휘 100개 (초등 40 + 중등 60): 영어, 뜻, 예문, 해석, 예문 속 형태 */
-const PV=[{"en":"get up","ko":"일어나다","ex":"I get up at seven every morning.","exko":"나는 매일 아침 7시에 일어난다.","form":"get up","lv":"e"},{"en":"wake up","ko":"잠에서 깨다","ex":"My mom wakes up before me every day.","exko":"엄마는 매일 나보다 일찍 잠에서 깬다.","form":"wakes up","lv":"e"},{"en":"put on","ko":"입다·쓰다·신다","ex":"Put on your coat. It is cold outside.","exko":"코트를 입어라. 밖은 춥다.","form":"Put on","lv":"e"},{"en":"take off","ko":"벗다 / 이륙하다","ex":"Please take off your shoes at the door.","exko":"문 앞에서 신발을 벗어 주세요.","form":"take off","lv":"e"},{"en":"try on","ko":"입어 보다·신어 보다","ex":"Can I try on this jacket?","exko":"이 재킷을 입어 봐도 될까요?","form":"try on","lv":"e"},{"en":"turn on","ko":"켜다 (불·TV)","ex":"Can you turn on the light?","exko":"불 좀 켜 줄 수 있어?","form":"turn on","lv":"e"},{"en":"turn off","ko":"끄다 (불·TV)","ex":"Please turn off the TV before you sleep.","exko":"자기 전에 TV를 꺼 주세요.","form":"turn off","lv":"e"},{"en":"get on","ko":"(버스·지하철을) 타다","ex":"We get on the bus at this stop.","exko":"우리는 이 정류장에서 버스를 탄다.","form":"get on","lv":"e"},{"en":"get off","ko":"(버스·지하철에서) 내리다","ex":"I get off the subway at the next station.","exko":"나는 다음 역에서 지하철에서 내린다.","form":"get off","lv":"e"},{"en":"look for","ko":"찾다","ex":"I am looking for my pencil case.","exko":"나는 내 필통을 찾고 있다.","form":"looking for","lv":"e"},{"en":"look at","ko":"~을 보다","ex":"Look at the blackboard, please.","exko":"칠판을 보세요.","form":"Look at","lv":"e"},{"en":"listen to","ko":"~을 듣다","ex":"We listen to music after school.","exko":"우리는 방과 후에 음악을 듣는다.","form":"listen to","lv":"e"},{"en":"sit down","ko":"앉다","ex":"Please sit down here.","exko":"여기 앉으세요.","form":"sit down","lv":"e"},{"en":"stand up","ko":"일어서다","ex":"Stand up when the teacher comes in.","exko":"선생님이 들어오시면 일어서라.","form":"Stand up","lv":"e"},{"en":"pick up","ko":"줍다·데리러 가다","ex":"My dad picks me up after school.","exko":"아빠는 방과 후에 나를 데리러 오신다.","form":"picks me up","lv":"e"},{"en":"drop off","ko":"내려 주다·두고 오다","ex":"My mom drops me off at school every morning.","exko":"엄마는 매일 아침 나를 학교에 내려 주신다.","form":"drops me off","lv":"e"},{"en":"clean up","ko":"치우다·정리하다","ex":"Let's clean up the classroom together.","exko":"우리 함께 교실을 정리하자.","form":"clean up","lv":"e"},{"en":"put away","ko":"(제자리에) 치우다","ex":"Please put away your toys.","exko":"장난감을 제자리에 치워 주세요.","form":"put away","lv":"e"},{"en":"throw away","ko":"버리다","ex":"Don't throw away that box. I need it.","exko":"그 상자를 버리지 마. 나는 그게 필요해.","form":"throw away","lv":"e"},{"en":"come in","ko":"들어오다","ex":"Please come in and sit here.","exko":"들어와서 여기 앉으세요.","form":"come in","lv":"e"},{"en":"come back","ko":"돌아오다","ex":"My dad will come back from work soon.","exko":"아빠는 곧 일터에서 돌아오실 것이다.","form":"come back","lv":"e"},{"en":"go out","ko":"외출하다","ex":"We go out for dinner on Fridays.","exko":"우리는 금요일마다 저녁을 먹으러 외출한다.","form":"go out","lv":"e"},{"en":"go back","ko":"돌아가다","ex":"I go back home after school.","exko":"나는 방과 후에 집으로 돌아간다.","form":"go back","lv":"e"},{"en":"hurry up","ko":"서두르다","ex":"Hurry up, or we will be late for school.","exko":"서둘러라, 아니면 학교에 늦겠다.","form":"Hurry up","lv":"e"},{"en":"slow down","ko":"속도를 줄이다","ex":"Slow down! The road is wet.","exko":"속도를 줄여! 길이 젖어 있다.","form":"Slow down","lv":"e"},{"en":"calm down","ko":"진정하다","ex":"Calm down and tell me what happened.","exko":"진정하고 무슨 일이 있었는지 말해 봐.","form":"Calm down","lv":"e"},{"en":"cheer up","ko":"힘내다·기운 내다","ex":"Cheer up! You did your best.","exko":"기운 내! 너는 최선을 다했어.","form":"Cheer up","lv":"e"},{"en":"grow up","ko":"자라다·성장하다","ex":"I want to be a nurse when I grow up.","exko":"나는 자라서 간호사가 되고 싶다.","form":"grow up","lv":"e"},{"en":"hand in","ko":"제출하다","ex":"Please hand in your homework by Friday.","exko":"금요일까지 숙제를 내세요.","form":"hand in","lv":"e"},{"en":"write down","ko":"받아 적다","ex":"Please write down the new words in your notebook.","exko":"새 단어들을 공책에 받아 적어라.","form":"write down","lv":"e"},{"en":"fill out","ko":"(양식을) 작성하다","ex":"Fill out this form and give it to me.","exko":"이 양식을 작성해서 나에게 주세요.","form":"Fill out","lv":"e"},{"en":"check out","ko":"확인하다 / 대출하다","ex":"You can check out three books at a time.","exko":"책을 한 번에 세 권까지 대출할 수 있다.","form":"check out","lv":"e"},{"en":"wait for","ko":"~을 기다리다","ex":"I wait for the bus at the corner.","exko":"나는 모퉁이에서 버스를 기다린다.","form":"wait for","lv":"e"},{"en":"ask for","ko":"요청하다·부탁하다","ex":"He asked for a pencil from his friend.","exko":"그는 친구에게 연필을 부탁했다.","form":"asked for","lv":"e"},{"en":"take care of","ko":"돌보다","ex":"My sister takes care of her pet rabbit.","exko":"내 여동생은 애완 토끼를 돌본다.","form":"takes care of","lv":"e"},{"en":"be good at","ko":"~을 잘하다","ex":"My sister is good at drawing pictures.","exko":"내 여동생은 그림 그리기를 잘한다.","form":"is good at","lv":"e"},{"en":"be afraid of","ko":"~을 무서워하다","ex":"My little brother is afraid of dogs.","exko":"내 남동생은 개를 무서워한다.","form":"is afraid of","lv":"e"},{"en":"be proud of","ko":"~을 자랑스럽게 여기다","ex":"My parents are proud of me.","exko":"부모님은 나를 자랑스러워하신다.","form":"are proud of","lv":"e"},{"en":"be interested in","ko":"~에 관심 있다","ex":"I am interested in space and stars.","exko":"나는 우주와 별에 관심이 있다.","form":"am interested in","lv":"e"},{"en":"be ready for","ko":"~할 준비가 되다","ex":"We are ready for the English test.","exko":"우리는 영어 시험 볼 준비가 되었다.","form":"are ready for","lv":"e"},{"en":"look after","ko":"돌보다","ex":"My aunt looks after my dog when we travel.","exko":"우리가 여행할 때 이모가 우리 개를 돌봐 주신다.","form":"looks after","lv":"m"},{"en":"look forward to","ko":"~을 기대하다","ex":"I am looking forward to seeing you again.","exko":"나는 너를 다시 만나는 것을 기대하고 있어.","form":"am looking forward to","lv":"m"},{"en":"look up","ko":"(사전에서) 찾아보다","ex":"Look up the word in your dictionary.","exko":"그 단어를 사전에서 찾아봐라.","form":"Look up","lv":"m"},{"en":"look up to","ko":"존경하다","ex":"I look up to my grandfather.","exko":"나는 할아버지를 존경한다.","form":"look up to","lv":"m"},{"en":"look down on","ko":"무시하다·얕보다","ex":"You should not look down on others.","exko":"너는 남을 무시해서는 안 된다.","form":"look down on","lv":"m"},{"en":"give up","ko":"포기하다","ex":"Don't give up; you can do it!","exko":"포기하지 마라. 너는 할 수 있어!","form":"give up","lv":"m"},{"en":"give out","ko":"나눠 주다","ex":"The teacher gave out the test papers.","exko":"선생님은 시험지를 나눠 주셨다.","form":"gave out","lv":"m"},{"en":"give in","ko":"굴복하다·양보하다","ex":"He finally gave in and said sorry.","exko":"그는 결국 양보하고 사과했다.","form":"gave in","lv":"m"},{"en":"find out","ko":"알아내다·발견하다","ex":"I found out the answer on the Internet.","exko":"나는 인터넷에서 그 답을 알아냈다.","form":"found out","lv":"m"},{"en":"figure out","ko":"이해하다·해결하다","ex":"I can't figure out this math problem.","exko":"나는 이 수학 문제를 풀 수가 없다.","form":"figure out","lv":"m"},{"en":"work out","ko":"운동하다 / 잘 해결되다","ex":"I work out at the gym three times a week.","exko":"나는 일주일에 세 번 체육관에서 운동한다.","form":"work out","lv":"m"},{"en":"come up with","ko":"(아이디어를) 생각해 내다","ex":"She came up with a great idea.","exko":"그녀는 멋진 아이디어를 생각해 냈다.","form":"came up with","lv":"m"},{"en":"come across","ko":"우연히 발견하다·마주치다","ex":"I came across an old photo in the box.","exko":"나는 상자에서 오래된 사진을 우연히 발견했다.","form":"came across","lv":"m"},{"en":"run out of","ko":"~이 다 떨어지다","ex":"We ran out of milk, so I went to the store.","exko":"우유가 다 떨어져서 나는 가게에 갔다.","form":"ran out of","lv":"m"},{"en":"run into","ko":"우연히 만나다","ex":"I ran into my teacher at the bookstore.","exko":"나는 서점에서 선생님을 우연히 만났다.","form":"ran into","lv":"m"},{"en":"get along with","ko":"~와 잘 지내다","ex":"She gets along with her new classmates well.","exko":"그녀는 새 반 친구들과 잘 지낸다.","form":"gets along with","lv":"m"},{"en":"get over","ko":"극복하다·회복하다","ex":"He got over his cold in three days.","exko":"그는 사흘 만에 감기에서 회복되었다.","form":"got over","lv":"m"},{"en":"get used to","ko":"~에 익숙해지다","ex":"I am getting used to the new school.","exko":"나는 새 학교에 익숙해지고 있다.","form":"am getting used to","lv":"m"},{"en":"get rid of","ko":"없애다·제거하다","ex":"We should get rid of bad habits.","exko":"우리는 나쁜 습관을 없애야 한다.","form":"get rid of","lv":"m"},{"en":"put off","ko":"미루다·연기하다","ex":"We put off the picnic because of the rain.","exko":"우리는 비 때문에 소풍을 미뤘다.","form":"put off","lv":"m"},{"en":"put out","ko":"(불을) 끄다","ex":"Please put out the campfire before you leave.","exko":"떠나기 전에 모닥불을 꺼 주세요.","form":"put out","lv":"m"},{"en":"put up with","ko":"참다·견디다","ex":"I can't put up with the noise any more.","exko":"나는 더 이상 그 소음을 참을 수 없다.","form":"put up with","lv":"m"},{"en":"take part in","ko":"참가하다","ex":"Many students took part in the science fair.","exko":"많은 학생들이 과학 축제에 참가했다.","form":"took part in","lv":"m"},{"en":"take place","ko":"일어나다·개최되다","ex":"The festival takes place at the park every May.","exko":"그 축제는 매년 5월에 공원에서 열린다.","form":"takes place","lv":"m"},{"en":"take up","ko":"(취미·일을) 시작하다 / 차지하다","ex":"I took up the guitar last year.","exko":"나는 작년에 기타를 배우기 시작했다.","form":"took up","lv":"m"},{"en":"take over","ko":"인계받다·이어받다","ex":"My brother will take over the family shop.","exko":"형은 가게를 이어받을 것이다.","form":"take over","lv":"m"},{"en":"break down","ko":"고장 나다","ex":"Our car broke down on the way to school.","exko":"우리 차가 학교에 가는 길에 고장이 났다.","form":"broke down","lv":"m"},{"en":"break out","ko":"(전쟁·화재가) 발생하다","ex":"A fire broke out in the old building.","exko":"그 오래된 건물에서 화재가 발생했다.","form":"broke out","lv":"m"},{"en":"break up","ko":"헤어지다 / 해산하다","ex":"Tom and Jane broke up last month.","exko":"톰과 제인은 지난달에 헤어졌다.","form":"broke up","lv":"m"},{"en":"bring up","ko":"(아이를) 기르다 / 화제를 꺼내다","ex":"She brought up a good question in class.","exko":"그녀는 수업 중에 좋은 질문을 꺼냈다.","form":"brought up","lv":"m"},{"en":"call off","ko":"취소하다","ex":"The game was called off because of the rain.","exko":"그 경기는 비 때문에 취소되었다.","form":"called off","lv":"m"},{"en":"carry on","ko":"계속하다","ex":"Please carry on with your homework.","exko":"숙제를 계속하세요.","form":"carry on","lv":"m"},{"en":"carry out","ko":"실행하다·수행하다","ex":"The school carried out the plan.","exko":"학교는 그 계획을 실행했다.","form":"carried out","lv":"m"},{"en":"catch up with","ko":"따라잡다","ex":"Run faster to catch up with your friends.","exko":"친구들을 따라잡으려면 더 빨리 뛰어라.","form":"catch up with","lv":"m"},{"en":"keep up with","ko":"(속도·변화를) 따라가다","ex":"I can't keep up with the class.","exko":"나는 수업 속도를 따라갈 수 없다.","form":"keep up with","lv":"m"},{"en":"keep on","ko":"계속 ~하다","ex":"She kept on talking for an hour.","exko":"그녀는 한 시간 동안 계속 이야기했다.","form":"kept on","lv":"m"},{"en":"cut down on","ko":"~을 줄이다","ex":"You should cut down on sugar.","exko":"너는 당분을 줄여야 한다.","form":"cut down on","lv":"m"},{"en":"deal with","ko":"다루다·처리하다","ex":"She knows how to deal with difficult problems.","exko":"그녀는 어려운 문제를 다루는 방법을 안다.","form":"deal with","lv":"m"},{"en":"depend on","ko":"~에 달려 있다·의존하다","ex":"The price depends on the size.","exko":"가격은 크기에 달려 있다.","form":"depends on","lv":"m"},{"en":"agree with","ko":"~에 동의하다","ex":"I agree with your opinion.","exko":"나는 너의 의견에 동의한다.","form":"agree with","lv":"m"},{"en":"belong to","ko":"~에 속하다","ex":"This book belongs to the school library.","exko":"이 책은 학교 도서관의 것이다.","form":"belongs to","lv":"m"},{"en":"consist of","ko":"~로 구성되다","ex":"The team consists of five students.","exko":"그 팀은 다섯 명의 학생으로 구성되어 있다.","form":"consists of","lv":"m"},{"en":"rely on","ko":"~을 믿다·의지하다","ex":"You can rely on me anytime.","exko":"너는 언제든지 나를 믿어도 돼.","form":"rely on","lv":"m"},{"en":"result in","ko":"(결과를) 초래하다","ex":"The accident resulted in a big problem.","exko":"그 사고는 큰 문제를 초래했다.","form":"resulted in","lv":"m"},{"en":"lead to","ko":"~로 이어지다","ex":"This road leads to the station.","exko":"이 길은 역으로 이어진다.","form":"leads to","lv":"m"},{"en":"show up","ko":"나타나다","ex":"He showed up ten minutes late.","exko":"그는 10분 늦게 나타났다.","form":"showed up","lv":"m"},{"en":"turn up","ko":"나타나다 / 소리를 키우다","ex":"Please turn up the volume.","exko":"소리 좀 키워 주세요.","form":"turn up","lv":"m"},{"en":"turn down","ko":"거절하다 / 소리를 줄이다","ex":"Could you turn down the music a little?","exko":"음악 소리를 조금 줄여 줄 수 있나요?","form":"turn down","lv":"m"},{"en":"turn out","ko":"~로 판명되다","ex":"The rumor turned out to be true.","exko":"그 소문은 사실로 판명되었다.","form":"turned out","lv":"m"},{"en":"turn into","ko":"~로 변하다","ex":"The caterpillar turned into a butterfly.","exko":"애벌레는 나비로 변했다.","form":"turned into","lv":"m"},{"en":"hang out","ko":"(친구들과) 어울려 놀다","ex":"I hang out with my friends at the park on Sundays.","exko":"나는 일요일마다 공원에서 친구들과 어울려 논다.","form":"hang out","lv":"m"},{"en":"make up","ko":"화해하다 / 지어내다","ex":"They had a fight, but they made up the next day.","exko":"그들은 싸웠지만 다음 날 화해했다.","form":"made up","lv":"m"},{"en":"make up for","ko":"보상하다·만회하다","ex":"He worked hard to make up for lost time.","exko":"그는 잃어버린 시간을 만회하려고 열심히 일했다.","form":"make up for","lv":"m"},{"en":"end up","ko":"결국 ~하게 되다","ex":"We ended up staying at home all day.","exko":"우리는 결국 하루 종일 집에 머물게 되었다.","form":"ended up","lv":"m"},{"en":"go through","ko":"(어려움을) 겪다","ex":"She went through a hard time last year.","exko":"그녀는 작년에 힘든 시기를 겪었다.","form":"went through","lv":"m"},{"en":"pay back","ko":"(돈을) 갚다","ex":"I will pay back the money next week.","exko":"나는 다음 주에 그 돈을 갚을 것이다.","form":"pay back","lv":"m"},{"en":"set up","ko":"설치하다·세우다","ex":"We set up the tent by the river.","exko":"우리는 강가에 텐트를 세웠다.","form":"set up","lv":"m"},{"en":"pass away","ko":"돌아가시다","ex":"My grandfather passed away last winter.","exko":"할아버지는 지난겨울에 돌아가셨다.","form":"passed away","lv":"m"},{"en":"point out","ko":"지적하다","ex":"The teacher pointed out my mistake.","exko":"선생님은 내 실수를 지적하셨다.","form":"pointed out","lv":"m"},{"en":"be supposed to","ko":"~하기로 되어 있다","ex":"We are supposed to hand in the report by Friday.","exko":"우리는 금요일까지 보고서를 내기로 되어 있다.","form":"are supposed to","lv":"m"}];
+const PV_BASE=[{"en":"get up","ko":"일어나다","ex":"I get up at seven every morning.","exko":"나는 매일 아침 7시에 일어난다.","form":"get up","lv":"e"},{"en":"wake up","ko":"잠에서 깨다","ex":"My mom wakes up before me every day.","exko":"엄마는 매일 나보다 일찍 잠에서 깬다.","form":"wakes up","lv":"e"},{"en":"put on","ko":"입다·쓰다·신다","ex":"Put on your coat. It is cold outside.","exko":"코트를 입어라. 밖은 춥다.","form":"Put on","lv":"e"},{"en":"take off","ko":"벗다 / 이륙하다","ex":"Please take off your shoes at the door.","exko":"문 앞에서 신발을 벗어 주세요.","form":"take off","lv":"e"},{"en":"try on","ko":"입어 보다·신어 보다","ex":"Can I try on this jacket?","exko":"이 재킷을 입어 봐도 될까요?","form":"try on","lv":"e"},{"en":"turn on","ko":"켜다 (불·TV)","ex":"Can you turn on the light?","exko":"불 좀 켜 줄 수 있어?","form":"turn on","lv":"e"},{"en":"turn off","ko":"끄다 (불·TV)","ex":"Please turn off the TV before you sleep.","exko":"자기 전에 TV를 꺼 주세요.","form":"turn off","lv":"e"},{"en":"get on","ko":"(버스·지하철을) 타다","ex":"We get on the bus at this stop.","exko":"우리는 이 정류장에서 버스를 탄다.","form":"get on","lv":"e"},{"en":"get off","ko":"(버스·지하철에서) 내리다","ex":"I get off the subway at the next station.","exko":"나는 다음 역에서 지하철에서 내린다.","form":"get off","lv":"e"},{"en":"look for","ko":"찾다","ex":"I am looking for my pencil case.","exko":"나는 내 필통을 찾고 있다.","form":"looking for","lv":"e"},{"en":"look at","ko":"~을 보다","ex":"Look at the blackboard, please.","exko":"칠판을 보세요.","form":"Look at","lv":"e"},{"en":"listen to","ko":"~을 듣다","ex":"We listen to music after school.","exko":"우리는 방과 후에 음악을 듣는다.","form":"listen to","lv":"e"},{"en":"sit down","ko":"앉다","ex":"Please sit down here.","exko":"여기 앉으세요.","form":"sit down","lv":"e"},{"en":"stand up","ko":"일어서다","ex":"Stand up when the teacher comes in.","exko":"선생님이 들어오시면 일어서라.","form":"Stand up","lv":"e"},{"en":"pick up","ko":"줍다·데리러 가다","ex":"My dad picks me up after school.","exko":"아빠는 방과 후에 나를 데리러 오신다.","form":"picks me up","lv":"e"},{"en":"drop off","ko":"내려 주다·두고 오다","ex":"My mom drops me off at school every morning.","exko":"엄마는 매일 아침 나를 학교에 내려 주신다.","form":"drops me off","lv":"e"},{"en":"clean up","ko":"치우다·정리하다","ex":"Let's clean up the classroom together.","exko":"우리 함께 교실을 정리하자.","form":"clean up","lv":"e"},{"en":"put away","ko":"(제자리에) 치우다","ex":"Please put away your toys.","exko":"장난감을 제자리에 치워 주세요.","form":"put away","lv":"e"},{"en":"throw away","ko":"버리다","ex":"Don't throw away that box. I need it.","exko":"그 상자를 버리지 마. 나는 그게 필요해.","form":"throw away","lv":"e"},{"en":"come in","ko":"들어오다","ex":"Please come in and sit here.","exko":"들어와서 여기 앉으세요.","form":"come in","lv":"e"},{"en":"come back","ko":"돌아오다","ex":"My dad will come back from work soon.","exko":"아빠는 곧 일터에서 돌아오실 것이다.","form":"come back","lv":"e"},{"en":"go out","ko":"외출하다","ex":"We go out for dinner on Fridays.","exko":"우리는 금요일마다 저녁을 먹으러 외출한다.","form":"go out","lv":"e"},{"en":"go back","ko":"돌아가다","ex":"I go back home after school.","exko":"나는 방과 후에 집으로 돌아간다.","form":"go back","lv":"e"},{"en":"hurry up","ko":"서두르다","ex":"Hurry up, or we will be late for school.","exko":"서둘러라, 아니면 학교에 늦겠다.","form":"Hurry up","lv":"e"},{"en":"slow down","ko":"속도를 줄이다","ex":"Slow down! The road is wet.","exko":"속도를 줄여! 길이 젖어 있다.","form":"Slow down","lv":"e"},{"en":"calm down","ko":"진정하다","ex":"Calm down and tell me what happened.","exko":"진정하고 무슨 일이 있었는지 말해 봐.","form":"Calm down","lv":"e"},{"en":"cheer up","ko":"힘내다·기운 내다","ex":"Cheer up! You did your best.","exko":"기운 내! 너는 최선을 다했어.","form":"Cheer up","lv":"e"},{"en":"grow up","ko":"자라다·성장하다","ex":"I want to be a nurse when I grow up.","exko":"나는 자라서 간호사가 되고 싶다.","form":"grow up","lv":"e"},{"en":"hand in","ko":"제출하다","ex":"Please hand in your homework by Friday.","exko":"금요일까지 숙제를 내세요.","form":"hand in","lv":"e"},{"en":"write down","ko":"받아 적다","ex":"Please write down the new words in your notebook.","exko":"새 단어들을 공책에 받아 적어라.","form":"write down","lv":"e"},{"en":"fill out","ko":"(양식을) 작성하다","ex":"Fill out this form and give it to me.","exko":"이 양식을 작성해서 나에게 주세요.","form":"Fill out","lv":"e"},{"en":"check out","ko":"확인하다 / 대출하다","ex":"You can check out three books at a time.","exko":"책을 한 번에 세 권까지 대출할 수 있다.","form":"check out","lv":"e"},{"en":"wait for","ko":"~을 기다리다","ex":"I wait for the bus at the corner.","exko":"나는 모퉁이에서 버스를 기다린다.","form":"wait for","lv":"e"},{"en":"ask for","ko":"요청하다·부탁하다","ex":"He asked for a pencil from his friend.","exko":"그는 친구에게 연필을 부탁했다.","form":"asked for","lv":"e"},{"en":"take care of","ko":"돌보다","ex":"My sister takes care of her pet rabbit.","exko":"내 여동생은 애완 토끼를 돌본다.","form":"takes care of","lv":"e"},{"en":"be good at","ko":"~을 잘하다","ex":"My sister is good at drawing pictures.","exko":"내 여동생은 그림 그리기를 잘한다.","form":"is good at","lv":"e"},{"en":"be afraid of","ko":"~을 무서워하다","ex":"My little brother is afraid of dogs.","exko":"내 남동생은 개를 무서워한다.","form":"is afraid of","lv":"e"},{"en":"be proud of","ko":"~을 자랑스럽게 여기다","ex":"My parents are proud of me.","exko":"부모님은 나를 자랑스러워하신다.","form":"are proud of","lv":"e"},{"en":"be interested in","ko":"~에 관심 있다","ex":"I am interested in space and stars.","exko":"나는 우주와 별에 관심이 있다.","form":"am interested in","lv":"e"},{"en":"be ready for","ko":"~할 준비가 되다","ex":"We are ready for the English test.","exko":"우리는 영어 시험 볼 준비가 되었다.","form":"are ready for","lv":"e"},{"en":"look after","ko":"돌보다","ex":"My aunt looks after my dog when we travel.","exko":"우리가 여행할 때 이모가 우리 개를 돌봐 주신다.","form":"looks after","lv":"m"},{"en":"look forward to","ko":"~을 기대하다","ex":"I am looking forward to seeing you again.","exko":"나는 너를 다시 만나는 것을 기대하고 있어.","form":"am looking forward to","lv":"m"},{"en":"look up","ko":"(사전에서) 찾아보다","ex":"Look up the word in your dictionary.","exko":"그 단어를 사전에서 찾아봐라.","form":"Look up","lv":"m"},{"en":"look up to","ko":"존경하다","ex":"I look up to my grandfather.","exko":"나는 할아버지를 존경한다.","form":"look up to","lv":"m"},{"en":"look down on","ko":"무시하다·얕보다","ex":"You should not look down on others.","exko":"너는 남을 무시해서는 안 된다.","form":"look down on","lv":"m"},{"en":"give up","ko":"포기하다","ex":"Don't give up; you can do it!","exko":"포기하지 마라. 너는 할 수 있어!","form":"give up","lv":"m"},{"en":"give out","ko":"나눠 주다","ex":"The teacher gave out the test papers.","exko":"선생님은 시험지를 나눠 주셨다.","form":"gave out","lv":"m"},{"en":"give in","ko":"굴복하다·양보하다","ex":"He finally gave in and said sorry.","exko":"그는 결국 양보하고 사과했다.","form":"gave in","lv":"m"},{"en":"find out","ko":"알아내다·발견하다","ex":"I found out the answer on the Internet.","exko":"나는 인터넷에서 그 답을 알아냈다.","form":"found out","lv":"m"},{"en":"figure out","ko":"이해하다·해결하다","ex":"I can't figure out this math problem.","exko":"나는 이 수학 문제를 풀 수가 없다.","form":"figure out","lv":"m"},{"en":"work out","ko":"운동하다 / 잘 해결되다","ex":"I work out at the gym three times a week.","exko":"나는 일주일에 세 번 체육관에서 운동한다.","form":"work out","lv":"m"},{"en":"come up with","ko":"(아이디어를) 생각해 내다","ex":"She came up with a great idea.","exko":"그녀는 멋진 아이디어를 생각해 냈다.","form":"came up with","lv":"m"},{"en":"come across","ko":"우연히 발견하다·마주치다","ex":"I came across an old photo in the box.","exko":"나는 상자에서 오래된 사진을 우연히 발견했다.","form":"came across","lv":"m"},{"en":"run out of","ko":"~이 다 떨어지다","ex":"We ran out of milk, so I went to the store.","exko":"우유가 다 떨어져서 나는 가게에 갔다.","form":"ran out of","lv":"m"},{"en":"run into","ko":"우연히 만나다","ex":"I ran into my teacher at the bookstore.","exko":"나는 서점에서 선생님을 우연히 만났다.","form":"ran into","lv":"m"},{"en":"get along with","ko":"~와 잘 지내다","ex":"She gets along with her new classmates well.","exko":"그녀는 새 반 친구들과 잘 지낸다.","form":"gets along with","lv":"m"},{"en":"get over","ko":"극복하다·회복하다","ex":"He got over his cold in three days.","exko":"그는 사흘 만에 감기에서 회복되었다.","form":"got over","lv":"m"},{"en":"get used to","ko":"~에 익숙해지다","ex":"I am getting used to the new school.","exko":"나는 새 학교에 익숙해지고 있다.","form":"am getting used to","lv":"m"},{"en":"get rid of","ko":"없애다·제거하다","ex":"We should get rid of bad habits.","exko":"우리는 나쁜 습관을 없애야 한다.","form":"get rid of","lv":"m"},{"en":"put off","ko":"미루다·연기하다","ex":"We put off the picnic because of the rain.","exko":"우리는 비 때문에 소풍을 미뤘다.","form":"put off","lv":"m"},{"en":"put out","ko":"(불을) 끄다","ex":"Please put out the campfire before you leave.","exko":"떠나기 전에 모닥불을 꺼 주세요.","form":"put out","lv":"m"},{"en":"put up with","ko":"참다·견디다","ex":"I can't put up with the noise any more.","exko":"나는 더 이상 그 소음을 참을 수 없다.","form":"put up with","lv":"m"},{"en":"take part in","ko":"참가하다","ex":"Many students took part in the science fair.","exko":"많은 학생들이 과학 축제에 참가했다.","form":"took part in","lv":"m"},{"en":"take place","ko":"일어나다·개최되다","ex":"The festival takes place at the park every May.","exko":"그 축제는 매년 5월에 공원에서 열린다.","form":"takes place","lv":"m"},{"en":"take up","ko":"(취미·일을) 시작하다 / 차지하다","ex":"I took up the guitar last year.","exko":"나는 작년에 기타를 배우기 시작했다.","form":"took up","lv":"m"},{"en":"take over","ko":"인계받다·이어받다","ex":"My brother will take over the family shop.","exko":"형은 가게를 이어받을 것이다.","form":"take over","lv":"m"},{"en":"break down","ko":"고장 나다","ex":"Our car broke down on the way to school.","exko":"우리 차가 학교에 가는 길에 고장이 났다.","form":"broke down","lv":"m"},{"en":"break out","ko":"(전쟁·화재가) 발생하다","ex":"A fire broke out in the old building.","exko":"그 오래된 건물에서 화재가 발생했다.","form":"broke out","lv":"m"},{"en":"break up","ko":"헤어지다 / 해산하다","ex":"Tom and Jane broke up last month.","exko":"톰과 제인은 지난달에 헤어졌다.","form":"broke up","lv":"m"},{"en":"bring up","ko":"(아이를) 기르다 / 화제를 꺼내다","ex":"She brought up a good question in class.","exko":"그녀는 수업 중에 좋은 질문을 꺼냈다.","form":"brought up","lv":"m"},{"en":"call off","ko":"취소하다","ex":"The game was called off because of the rain.","exko":"그 경기는 비 때문에 취소되었다.","form":"called off","lv":"m"},{"en":"carry on","ko":"계속하다","ex":"Please carry on with your homework.","exko":"숙제를 계속하세요.","form":"carry on","lv":"m"},{"en":"carry out","ko":"실행하다·수행하다","ex":"The school carried out the plan.","exko":"학교는 그 계획을 실행했다.","form":"carried out","lv":"m"},{"en":"catch up with","ko":"따라잡다","ex":"Run faster to catch up with your friends.","exko":"친구들을 따라잡으려면 더 빨리 뛰어라.","form":"catch up with","lv":"m"},{"en":"keep up with","ko":"(속도·변화를) 따라가다","ex":"I can't keep up with the class.","exko":"나는 수업 속도를 따라갈 수 없다.","form":"keep up with","lv":"m"},{"en":"keep on","ko":"계속 ~하다","ex":"She kept on talking for an hour.","exko":"그녀는 한 시간 동안 계속 이야기했다.","form":"kept on","lv":"m"},{"en":"cut down on","ko":"~을 줄이다","ex":"You should cut down on sugar.","exko":"너는 당분을 줄여야 한다.","form":"cut down on","lv":"m"},{"en":"deal with","ko":"다루다·처리하다","ex":"She knows how to deal with difficult problems.","exko":"그녀는 어려운 문제를 다루는 방법을 안다.","form":"deal with","lv":"m"},{"en":"depend on","ko":"~에 달려 있다·의존하다","ex":"The price depends on the size.","exko":"가격은 크기에 달려 있다.","form":"depends on","lv":"m"},{"en":"agree with","ko":"~에 동의하다","ex":"I agree with your opinion.","exko":"나는 너의 의견에 동의한다.","form":"agree with","lv":"m"},{"en":"belong to","ko":"~에 속하다","ex":"This book belongs to the school library.","exko":"이 책은 학교 도서관의 것이다.","form":"belongs to","lv":"m"},{"en":"consist of","ko":"~로 구성되다","ex":"The team consists of five students.","exko":"그 팀은 다섯 명의 학생으로 구성되어 있다.","form":"consists of","lv":"m"},{"en":"rely on","ko":"~을 믿다·의지하다","ex":"You can rely on me anytime.","exko":"너는 언제든지 나를 믿어도 돼.","form":"rely on","lv":"m"},{"en":"result in","ko":"(결과를) 초래하다","ex":"The accident resulted in a big problem.","exko":"그 사고는 큰 문제를 초래했다.","form":"resulted in","lv":"m"},{"en":"lead to","ko":"~로 이어지다","ex":"This road leads to the station.","exko":"이 길은 역으로 이어진다.","form":"leads to","lv":"m"},{"en":"show up","ko":"나타나다","ex":"He showed up ten minutes late.","exko":"그는 10분 늦게 나타났다.","form":"showed up","lv":"m"},{"en":"turn up","ko":"나타나다 / 소리를 키우다","ex":"Please turn up the volume.","exko":"소리 좀 키워 주세요.","form":"turn up","lv":"m"},{"en":"turn down","ko":"거절하다 / 소리를 줄이다","ex":"Could you turn down the music a little?","exko":"음악 소리를 조금 줄여 줄 수 있나요?","form":"turn down","lv":"m"},{"en":"turn out","ko":"~로 판명되다","ex":"The rumor turned out to be true.","exko":"그 소문은 사실로 판명되었다.","form":"turned out","lv":"m"},{"en":"turn into","ko":"~로 변하다","ex":"The caterpillar turned into a butterfly.","exko":"애벌레는 나비로 변했다.","form":"turned into","lv":"m"},{"en":"hang out","ko":"(친구들과) 어울려 놀다","ex":"I hang out with my friends at the park on Sundays.","exko":"나는 일요일마다 공원에서 친구들과 어울려 논다.","form":"hang out","lv":"m"},{"en":"make up","ko":"화해하다 / 지어내다","ex":"They had a fight, but they made up the next day.","exko":"그들은 싸웠지만 다음 날 화해했다.","form":"made up","lv":"m"},{"en":"make up for","ko":"보상하다·만회하다","ex":"He worked hard to make up for lost time.","exko":"그는 잃어버린 시간을 만회하려고 열심히 일했다.","form":"make up for","lv":"m"},{"en":"end up","ko":"결국 ~하게 되다","ex":"We ended up staying at home all day.","exko":"우리는 결국 하루 종일 집에 머물게 되었다.","form":"ended up","lv":"m"},{"en":"go through","ko":"(어려움을) 겪다","ex":"She went through a hard time last year.","exko":"그녀는 작년에 힘든 시기를 겪었다.","form":"went through","lv":"m"},{"en":"pay back","ko":"(돈을) 갚다","ex":"I will pay back the money next week.","exko":"나는 다음 주에 그 돈을 갚을 것이다.","form":"pay back","lv":"m"},{"en":"set up","ko":"설치하다·세우다","ex":"We set up the tent by the river.","exko":"우리는 강가에 텐트를 세웠다.","form":"set up","lv":"m"},{"en":"pass away","ko":"돌아가시다","ex":"My grandfather passed away last winter.","exko":"할아버지는 지난겨울에 돌아가셨다.","form":"passed away","lv":"m"},{"en":"point out","ko":"지적하다","ex":"The teacher pointed out my mistake.","exko":"선생님은 내 실수를 지적하셨다.","form":"pointed out","lv":"m"},{"en":"be supposed to","ko":"~하기로 되어 있다","ex":"We are supposed to hand in the report by Friday.","exko":"우리는 금요일까지 보고서를 내기로 되어 있다.","form":"are supposed to","lv":"m"}];
+let PV=PV_BASE;
 const PV_DAILY = 5;
 const DAILY = 20, TEST_Q = 50, PASS = 40, REWARD = 50, GOAL = 1000, STAGE2_N = 10, V2 = '10,000원', V3 = '50,000원';
 
 /* ============ 저장 ============ */
 const KEY = 'dayeon-eng-v1';
-const defaults = () => ({pointer:0,pvPointer:0,pv:{},sessions:{},words:{},coins:0,stage2:0,v1:0,final:0,custom:[],queue:[],pin:null,dataV:3,earned:0,log:[],qstats:{mc:0,short:0,retry:0},cardViews:0,tests:[],redeemed:[],coinName:'별코인',coinImg:null,name2:'2단계 코인',name3:'최종 코인',img2:null,img3:null});
+const defaults = () => ({pointer:0,pvPointer:0,pv:{},pvc:[],pvq:[],wrongs:{},sessions:{},words:{},coins:0,stage2:0,v1:0,final:0,custom:[],queue:[],pin:null,dataV:3,earned:0,log:[],qstats:{mc:0,short:0,retry:0},cardViews:0,tests:[],redeemed:[],coinName:'별코인',coinImg:null,name2:'2단계 코인',name3:'최종 코인',img2:null,img3:null});
 let S = (function(){ try{ const r=localStorage.getItem(KEY); if(r){ const o=JSON.parse(r); if(o.dataV===undefined) o.dataV=1; return Object.assign(defaults(),o); } }catch(e){} return defaults(); })();
 buildWords();
 /* ============ 함께 쓰는 저장소 (부모 · 아이 기기 공유) ============ */
@@ -1438,8 +1450,8 @@ function isParent(){ return OWNER&&(!S.pin||UNLOCKED); }
 const SYNC={err:'',live:false};
 const DOCS={progress:'app/progress',library:'app/library',settings:'app/settings'};
 const KEYS={
-  progress:['dataV','pointer','pvPointer','pv','sessions','words','coins','stage2','v1','final','earned','log','qstats','cardViews','tests','redeemed','queue'],
-  library:['custom'],
+  progress:['dataV','pointer','pvPointer','pv','pvq','wrongs','sessions','words','coins','stage2','v1','final','earned','log','qstats','cardViews','tests','redeemed','queue'],
+  library:['custom','pvc'],
   settings:['coinName','name2','name3','coinImg','img2','img3','pin']
 };
 const lastSent={}, pending={}, chain={}; let flushTimer=null;
@@ -1672,7 +1684,12 @@ function ensureToday(){
     save();
   }
   const cur=S.sessions[t];
-  if(!cur.pv||cur.pv.length<PV_DAILY){ cur.pv=[]; for(let i=0;i<PV_DAILY;i++){ cur.pv.push((S.pvPointer||0)%PV.length); S.pvPointer=((S.pvPointer||0)+1)%PV.length; } save(); }
+  if(!cur.pv||cur.pv.length<PV_DAILY){
+    cur.pv=[]; if(!Array.isArray(S.pvq)) S.pvq=[];
+    while(S.pvq.length&&cur.pv.length<PV_DAILY){ const q=S.pvq.shift(); if(PV[q]&&!cur.pv.includes(q)) cur.pv.push(q); }
+    let g=0; while(cur.pv.length<PV_DAILY&&g++<PV.length*2){ const id=(S.pvPointer||0)%PV.length; S.pvPointer=((S.pvPointer||0)+1)%PV.length; if(!cur.pv.includes(id)) cur.pv.push(id); }
+    save();
+  }
   return cur;
 }
 function stat(id){ return S.words[id] || (S.words[id]={seen:0,c:0,w:0,a:0}); }
@@ -1685,6 +1702,7 @@ function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-US';
 
 /* ============ 아이콘 ============ */
 const I={
+  note:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11l2 2 4-4M9 16h6"/></svg>',
   home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
   test:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
   coin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10c0-1.5 6-1.5 6 0s-6 2-6 4 6 1.5 6 0"/></svg>',
@@ -1741,18 +1759,30 @@ function mkPvMC(id){
 function mkPvShort(id){
   const p=PV[id]; const acc=[p.form,p.en];
   const m=/^(am|is|are|was|were) (.+)$/i.exec(p.form); if(m) acc.push(m[2]);
-  return {id,kind:'pv',type:'short',prompt:pvBlank(p),sub:'뜻: '+p.ko+' · '+p.exko,hint:mask(p.form),answer:p.form,accept:acc};
+  return {id,kind:'pv',type:'short',prompt:pvBlank(p),sub:'뜻: '+p.ko+' · '+p.exko,hint:mask(p.form),answer:p.form,base:p.en,accept:acc};
 }
 function buildTest(){
   const ses=ensureToday(); const today=ses.ids;
   let qs=[]; today.forEach(id=>{qs.push(mkMC(id));qs.push(mkShort(id));});
-  (ses.pv||[]).forEach(id=>{qs.push(mkPvMC(id));qs.push(mkPvShort(id));});
+  sesPv(ses).forEach(id=>{qs.push(mkPvMC(id));qs.push(mkPvShort(id));});
   return shuffle(qs);
 }
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+/* 어휘 주관식 채점: 대소문자·마침표 무시, 동사 활용(wakes/woke/waking)과 will·am·is 같은 도움말, 중간의 me/it 등을 허용 */
+const PV_IRR={get:['got','gotten'],give:['gave','given'],find:['found'],come:['came'],run:['ran'],take:['took','taken'],break:['broke','broken'],bring:['brought'],keep:['kept'],make:['made'],go:['went','gone'],pay:['paid'],catch:['caught'],hang:['hung'],lead:['led'],sit:['sat'],stand:['stood'],wake:['woke','woken'],grow:['grew','grown'],throw:['threw','thrown'],write:['wrote','written'],deal:['dealt'],pass:[],put:[],set:[],cut:[],hand:[],fill:[],build:['built'],fly:['flew','flown'],ride:['rode','ridden'],eat:['ate','eaten'],drink:['drank','drunk'],see:['saw','seen'],do:['did','done'],have:['had'],buy:['bought'],tell:['told'],say:['said'],speak:['spoke','spoken'],sing:['sang','sung'],swim:['swam','swum'],drive:['drove','driven'],choose:['chose','chosen'],begin:['began','begun'],forget:['forgot','forgotten'],hold:['held'],meet:['met'],read:['read'],send:['sent'],spend:['spent'],teach:['taught'],think:['thought'],wear:['wore','worn'],win:['won'],lose:['lost'],leave:['left'],feel:['felt'],hear:['heard'],sell:['sold'],sleep:['slept'],fall:['fell','fallen'],draw:['drew','drawn'],know:['knew','known'],show:['showed','shown'],tear:['tore','torn'],steal:['stole','stolen'],hide:['hid','hidden'],ring:['rang','rung'],blow:['blew','blown'],lie:['lay','lain'],lay:['laid'],shake:['shook','shaken'],stick:['stuck'],swing:['swung'],let:[],hit:[],hurt:[]};
+const PV_DROP=new Set(['will','would','am','is','are','was','were','be','been','being','me','him','her','them','it','us','you','my','your','his','their','the','a','an']);
+function pvVariants(v){ const o=new Set([v]); o.add(v+'s'); o.add(v+'es'); o.add(v+'ing'); o.add(v+'ed'); if(/e$/.test(v)){ o.add(v+'d'); o.add(v.slice(0,-1)+'ing'); } if(/[^aeiou]y$/.test(v)){ o.add(v.slice(0,-1)+'ies'); o.add(v.slice(0,-1)+'ied'); } const l=v[v.length-1]; o.add(v+l+'ing'); o.add(v+l+'ed'); (PV_IRR[v]||[]).forEach(x=>o.add(x)); return o; }
+function pvToks(t){ return String(t||'').toLowerCase().replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(w=>w&&!PV_DROP.has(w)); }
+function pvMatch(base,given){
+  const a=pvToks(base), g=pvToks(given); if(!a.length||a.length!==g.length) return false;
+  if(!pvVariants(a[0]).has(g[0])) return false;
+  for(let i=1;i<a.length;i++) if(a[i]!==g[i]) return false;
+  return true;
+}
 function grade(q,given){
   if(given==null||given==='') return false;
   if(q.type==='mc') return q.accept.includes(given);
+  if(q.kind==='pv'&&q.base&&pvMatch(q.base,given)) return true;
   return q.accept.some(a=>norm(a)===norm(given));
 }
 
@@ -1913,6 +1943,183 @@ function uploadCard(){
   return `<section class="card"><h2>내 단어 올리기 <small>${N_CUS?`올린 단어 ${N_CUS}개`:''}</small></h2>${body}</section>`;
 }
 
+/* ============ 어휘 올리기 (엑셀 · 사진 · PDF) ============ */
+let UPV={rows:null,busy:false,msg:'',done:'',pdf:null};
+function pvSetMsg(m){ UPV.msg=m; render(); }
+function pvWords(t){ const out=[]; const re=/[A-Za-z']+/g; let m; while((m=re.exec(t))) out.push({w:m[0].toLowerCase().replace(/^'+|'+$/g,''),i:m.index,e:m.index+m[0].length}); return out; }
+/* 예문 속에서 덩어리가 실제로 쓰인 부분(take → took, 사이에 낀 this 등 허용)을 찾아요 */
+function pvFindForm(chunk,ex){
+  chunk=String(chunk||'').trim(); ex=String(ex||'');
+  if(!chunk||!ex) return '';
+  const k=ex.toLowerCase().indexOf(chunk.toLowerCase()); if(k>=0) return ex.slice(k,k+chunk.length);
+  const ct=pvWords(chunk).map(x=>x.w).filter(w=>!['a','an','the','my','your','his','her','our','their','its','one\'s','someone','something','sth','sb','oneself'].includes(w)); const et=pvWords(ex);
+  if(!ct.length||!et.length) return '';
+  const V=pvVariants(ct[0]);
+  for(let i=0;i<et.length;i++){
+    if(!V.has(et[i].w)) continue;
+    let j=i, ok=true;
+    for(let c=1;c<ct.length;c++){
+      let f=-1; for(let g=1;g<=3&&j+g<et.length;g++){ if(et[j+g].w===ct[c]||(c===ct.length-1&&pvVariants(ct[c]).has(et[j+g].w))){ f=j+g; break; } }
+      if(f<0){ ok=false; break; } j=f;
+    }
+    if(ok) return ex.slice(et[i].i,et[j].e);
+  }
+  return '';
+}
+const HEAD_PV=new Set(['덩어리','chunk','chunks','phrase','expression','표현','구동사','숙어','어휘']);
+function pvRowFromCells(cells){
+  const c=cells.map(x=>String(x==null?'':x).trim()).filter(Boolean);
+  const lat=c.filter(x=>!HAN.test(x)&&/[A-Za-z]/.test(x)).sort((a,b)=>a.length-b.length);
+  const han=c.filter(x=>HAN.test(x));
+  if(!lat.length||!han.length) return null;
+  if(HEAD_PV.has(lat[0].toLowerCase())||HEAD_KO.has(han[0])||HEAD_PV.has(han[0])) return null;
+  const en=lat[0], ex=lat.length>1?lat[lat.length-1]:'';
+  return {en,ko:han[0],ex,exko:han[1]||'',form:pvFindForm(en,ex)};
+}
+function pvClean(rows){
+  const seen=new Set(), out=[];
+  rows.forEach(r=>{
+    if(!r) return;
+    const en=String(r.en||'').replace(/\s+/g,' ').trim().replace(/[.,;:]+$/,'').slice(0,60);
+    const ko=String(r.ko||'').replace(/\s+/g,' ').trim().slice(0,60);
+    const ex=String(r.ex||'').replace(/\s+/g,' ').trim().slice(0,220);
+    const exko=String(r.exko||'').replace(/\s+/g,' ').trim().slice(0,160);
+    if(!en||!ko||!/[A-Za-z]/.test(en)) return;
+    const k=en.toLowerCase(); if(seen.has(k)) return; seen.add(k);
+    let form=String(r.form||'').trim(); if(!form||ex.toLowerCase().indexOf(form.toLowerCase())<0) form=pvFindForm(en,ex);
+    out.push({en,ko,ex,exko,form});
+  });
+  return out.slice(0,500);
+}
+const PV_PROMPT='첨부한 이미지는 영어 덩어리(구동사, 숙어, 짧은 표현) 학습 교재의 페이지입니다. 이미지에 보이는 학습 항목마다 JSON 객체를 만들어 배열로 답하세요. 형식: [{"en":"take a bus","ko":"버스를 타다","ex":"I take the bus to school.","exko":"나는 버스를 타고 학교에 간다."}]. en은 영어 덩어리 표현, ko는 한국어 뜻, ex는 영어 예문(굵은 글씨 표시 없이 문장만), exko는 예문의 한국어 해석입니다. 그림 설명, 팁, 연습문제, 페이지 번호는 제외하세요. 예문이 없으면 ex는 빈 문자열로 두세요. 읽을 수 없는 항목은 빼세요. 설명 없이 JSON만 출력하세요.';
+async function ocrPv(blobs){
+  if(!SAMPLE||!IMGMAX) throw new Error('사진·PDF 읽기는 Claude 안의 앱에서만 쓸 수 있어요. 여기서는 엑셀(.xlsx, .csv)로 올려 주세요.');
+  const size=Math.max(1,Math.min(IMGMAX,3)); let all=[];
+  for(let i=0;i<blobs.length;i+=size){
+    pvSetMsg(`Claude가 읽는 중… (${Math.min(i+size,blobs.length)} / ${blobs.length})`);
+    const out=await SAMPLE.json(PV_PROMPT,{images:blobs.slice(i,i+size),cache:false});
+    if(Array.isArray(out)) all=all.concat(out.map(o=>({en:o&&o.en,ko:o&&o.ko,ex:o&&o.ex,exko:o&&o.exko})));
+  }
+  return all;
+}
+async function pvTextRows(file){
+  const n=file.name.toLowerCase();
+  if(/\.(xlsx|xls)$/.test(n)){
+    if(typeof XLSX==='undefined') throw new Error('엑셀 읽기를 불러오지 못했어요. CSV로 저장해서 올려 주세요.');
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}); const out=[];
+    wb.SheetNames.forEach(nm=>{ XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:''}).forEach(r=>out.push(pvRowFromCells(r))); });
+    return out;
+  }
+  const t=await decodeText(file);
+  if(typeof XLSX!=='undefined'&&!/\t/.test(t)){
+    const wb=XLSX.read(t,{type:'string'}); const out=[];
+    wb.SheetNames.forEach(nm=>{ XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:''}).forEach(r=>out.push(pvRowFromCells(r))); });
+    return out;
+  }
+  return t.split(/\r?\n/).map(l=>pvRowFromCells(l.split(/\t/)));
+}
+async function pvPdfBlobs(doc,from,to){
+  const blobs=[];
+  for(let p=from;p<=to;p++){
+    pvSetMsg(`PDF ${p}쪽을 사진으로 바꾸는 중…`);
+    const page=await doc.getPage(p); const vp=page.getViewport({scale:1.5});
+    const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    blobs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)));
+  }
+  return blobs;
+}
+function pvFinish(rows){
+  rows=pvClean(rows);
+  if(!rows.length) throw new Error('영어 덩어리와 뜻을 찾지 못했어요. 영어 덩어리, 뜻, 예문이 함께 있는 파일인지 확인해 주세요.');
+  UPV={rows,busy:false,msg:'',done:'',pdf:null};
+}
+async function handlePvFiles(files){
+  UPV={rows:null,busy:true,msg:'파일을 읽는 중…',done:'',pdf:null}; render();
+  try{
+    const f0=files[0], n=f0.name.toLowerCase();
+    if(/\.pdf$/.test(n)||f0.type==='application/pdf'){
+      if(!SAMPLE||!IMGMAX) throw new Error('PDF 읽기는 Claude 안의 앱에서만 쓸 수 있어요. 여기서는 엑셀(.xlsx, .csv)로 올려 주세요.');
+      if(typeof pdfjsLib==='undefined') throw new Error('PDF 읽기를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const doc=await pdfjsLib.getDocument({data:await f0.arrayBuffer()}).promise;
+      UPV={rows:null,busy:false,msg:'',done:'',pdf:{doc,total:doc.numPages,name:f0.name}}; render(); return;
+    }
+    let rows;
+    if(files.every(f=>(f.type||'').startsWith('image/'))) rows=await ocrPv(files);
+    else if(/\.(xlsx|xls|csv|txt)$/.test(n)) rows=await pvTextRows(f0);
+    else throw new Error('엑셀(.xlsx, .csv), 사진, PDF 파일만 올릴 수 있어요.');
+    pvFinish(rows);
+  }catch(e){ UPV={rows:null,busy:false,msg:errCopy(e),done:'',pdf:null}; }
+  render();
+}
+async function pvReadRange(){
+  const pd=UPV.pdf; if(!pd) return;
+  let a=parseInt((document.getElementById('pvfrom')||{}).value,10)||1, b=parseInt((document.getElementById('pvto')||{}).value,10)||a;
+  a=Math.max(1,Math.min(pd.total,a)); b=Math.max(a,Math.min(pd.total,b,a+7));
+  UPV={rows:null,busy:true,msg:'읽는 중…',done:'',pdf:pd}; render();
+  try{ const blobs=await pvPdfBlobs(pd.doc,a,b); pvFinish(await ocrPv(blobs)); }
+  catch(e){ UPV={rows:null,busy:false,msg:errCopy(e),done:'',pdf:pd}; }
+  render();
+}
+function pvValid(r){ return !!(r.en&&r.ko&&r.ex&&r.form&&r.ex.toLowerCase().indexOf(r.form.toLowerCase())>=0); }
+function pvEdit(el){
+  const r=UPV.rows&&UPV.rows[+el.dataset.pi]; if(!r) return;
+  r[el.dataset.f]=el.value.trim();
+  if((el.dataset.f==='en'||el.dataset.f==='ex')&&!pvValid(r)) r.form=pvFindForm(r.en,r.ex);
+  render();
+}
+function addPvRows(rows){
+  const have=new Set(PV.map(x=>x.en.toLowerCase())); const add=[]; let dup=0, bad=0;
+  rows.forEach(r=>{
+    if(!pvValid(r)){ bad++; return; }
+    const k=r.en.toLowerCase(); if(have.has(k)){ dup++; return; } have.add(k);
+    add.push({en:r.en,ko:r.ko,ex:r.ex,exko:r.exko||'',form:r.form,lv:'c'});
+  });
+  if(!Array.isArray(S.pvc)) S.pvc=[];
+  const base=PV.length; S.pvc.push(...add); buildWords();
+  S.pvq=(Array.isArray(S.pvq)?S.pvq:[]).concat(add.map((_,i)=>base+i));
+  const ses=ensureToday(); let today=false;
+  if(!ses.studied&&S.pvq.length&&add.length){
+    const q=S.pvq.slice(), ids=[], displaced=[];
+    while(q.length&&ids.length<PV_DAILY){ const x=q.shift(); if(!ids.includes(x)) ids.push(x); }
+    (ses.pv||[]).forEach(o=>{ if(ids.length<PV_DAILY&&!ids.includes(o)) ids.push(o); else if(!ids.includes(o)) displaced.push(o); });
+    ses.pv=ids; S.pvq=[...q,...displaced]; today=true;
+  }
+  save();
+  return {added:add.length,dup,bad,today};
+}
+function pvUploadCard(){
+  let body='';
+  if(UPV.busy){
+    body=`<p class="sub" role="status">${esc(UPV.msg)}</p>`;
+  } else if(UPV.rows){
+    const okN=UPV.rows.filter(pvValid).length;
+    body=`<p class="sub">틀린 글자는 고치고, 필요 없는 줄은 ×로 지워요. 「예문 속 모양」은 예문에서 빈칸이 될 부분이에요. 비어 있거나 예문과 다르면 추가되지 않아요.</p>
+    <div class="uplist">${UPV.rows.map((r,i)=>`<div class="pvrow"><div class="pvhd"><span class="chip ${pvValid(r)?'ok':''}">${pvValid(r)?'빈칸 문제 가능':'예문 속 모양 확인'}</span><button class="icon-btn" data-act="pv-del" data-i="${i}" aria-label="삭제">×</button></div>
+      <input class="upin" data-pi="${i}" data-f="en" value="${esc(r.en)}" placeholder="영어 덩어리" aria-label="영어 덩어리">
+      <input class="upin" data-pi="${i}" data-f="ko" value="${esc(r.ko)}" placeholder="뜻" aria-label="뜻">
+      <input class="upin" data-pi="${i}" data-f="ex" value="${esc(r.ex)}" placeholder="영어 예문" aria-label="영어 예문">
+      <input class="upin" data-pi="${i}" data-f="exko" value="${esc(r.exko)}" placeholder="예문 해석" aria-label="예문 해석">
+      <input class="upin" data-pi="${i}" data-f="form" value="${esc(r.form)}" placeholder="예문 속 모양 (예: took part in)" aria-label="예문 속 모양"></div>`).join('')}</div>
+    <div class="row"><button class="btn" data-act="pv-add" ${okN?'':'disabled'}>${okN}개 어휘 추가하기</button><button class="btn line" data-act="pv-cancel">취소</button></div>`;
+  } else if(UPV.pdf){
+    const t=UPV.pdf.total, to=Math.min(t,4);
+    body=`<p class="sub">${esc(UPV.pdf.name)} · 전체 ${t}쪽. 한 번에 최대 8쪽까지 읽어요. 읽을 쪽 범위를 정해 주세요.</p>
+    ${UPV.msg?`<p style="color:var(--bad);font-weight:700">${esc(UPV.msg)}</p>`:''}
+    <div class="row"><div class="field"><label for="pvfrom">시작 쪽</label><input type="text" id="pvfrom" inputmode="numeric" value="1"></div><div class="field"><label for="pvto">끝 쪽</label><input type="text" id="pvto" inputmode="numeric" value="${to}"></div></div>
+    <div class="row"><button class="btn" data-act="pv-range">이 쪽들 읽기</button><button class="btn line" data-act="pv-cancel">취소</button></div>`;
+  } else {
+    body=`<p class="sub">영어 덩어리(구동사·숙어)와 뜻, 예문을 올리면 어휘 카드와 빈칸 문제가 만들어져요. 올린 어휘는 다음 학습에 가장 먼저 나와요. 내용은 우리 가족 저장소에만 저장돼요.</p>
+    ${UPV.done?`<p class="chip ok" style="align-self:flex-start;white-space:normal">${esc(UPV.done)}</p>`:''}
+    ${UPV.msg?`<p style="color:var(--bad);font-weight:700">${esc(UPV.msg)}</p>`:''}
+    <label class="btn" for="pvfile">파일 선택 (엑셀 · PDF)</label>
+    <input type="file" id="pvfile" class="vh" multiple accept=".xlsx,.xls,.csv,.txt,.pdf,application/pdf">
+    <p class="sub">엑셀·CSV는 한 줄에 「덩어리 · 뜻 · 예문 · 예문 해석」 순서로 적어요. 사진과 PDF는 Claude가 읽어요${IMGMAX?'':' (이 화면에서는 쓸 수 없어요. Claude 안의 앱에서 올려 주세요)'}.</p>`;
+  }
+  return `<section class="card"><h2>어휘 올리기 <small>${PV.length>PV_BASE.length?`올린 어휘 ${PV.length-PV_BASE.length}개`:''}</small></h2>${body}</section>`;
+}
+
 /* ============ 렌더 ============ */
 const app=document.getElementById('app');
 function header(){
@@ -1920,7 +2127,7 @@ function header(){
   <button class="coinchip num" data-act="tab" data-t="coins" aria-label="${esc(S.coinName)} ${fmt(S.coins)}개">${coinIcon(26)}<span>${fmt(S.coins)}</span></button></div>`;
 }
 function tabs(){
-  const t=[['home','오늘',I.home],['test','테스트',I.test],['coins',esc(S.coinName),I.coin],['report','리포트',I.report]];
+  const t=[['home','오늘',I.home],['test','테스트',I.test],['wrong','오답노트'+(Object.keys(S.wrongs||{}).length?' '+Object.keys(S.wrongs).length:''),I.note],['coins',esc(S.coinName),I.coin],['report','리포트',I.report]];
   const cur=view==='study'?'home':view;
   return `<div class="tabs"><nav>${t.map(([k,l,ic])=>`<button class="tab" data-act="tab" data-t="${k}" ${cur===k?'aria-current="page"':''}>${ic}<span>${l}</span></button>`).join('')}</nav></div>`;
 }
@@ -1932,6 +2139,7 @@ function render(){
   else if(view==='study') body=viewStudy();
   else if(view==='test') body=viewTest();
   else if(view==='coins') body=viewCoins();
+  else if(view==='wrong') body=viewWrong();
   else body=viewReport();
   app.innerHTML=header()+syncBanner()+body+tabs();
   document.getElementById('modal').innerHTML=modal||'';
@@ -1948,7 +2156,7 @@ function viewHome(){
   return `
   <section class="card">
     <p class="eyebrow num">DAY ${day} · ${prettyDate(todayStr())}</p>
-    <h1 class="title">오늘의 단어 ${DAILY}개 · 어휘 ${PV_DAILY}개,<br>테스트 통과하고 ${REWARD} ${esc(S.coinName)} 받기</h1>
+    <h1 class="title"><span>오늘의 단어 ${DAILY}개 · 어휘 ${PV_DAILY}개,</span><br><span>테스트 통과하고</span> <span>${REWARD} ${esc(S.coinName)} 받기</span></h1>
     <div class="step ${ses.studied?'done':''}">
       <div class="n">${ses.studied?'✓':'1'}</div>
       <div><b>단어 ${DAILY}개 + 어휘 ${PV_DAILY}개 익히기</b><span class="sub">카드를 넘기며 듣고 따라 읽어요</span></div>
@@ -1972,12 +2180,13 @@ function viewHome(){
   </section>
   <section class="card">
     <h2>오늘 배울 어휘 <small>구동사 ${PV_DAILY}개</small></h2>
-    <div class="words">${(ses.pv||[]).map(id=>{const p=PV[id];return `<div class="w"><span class="dot ${pvLevel(id)}" title="${LEVEL_KO[pvLevel(id)]}"></span><div><span class="en">${esc(p.en)}</span> <span class="ko">${esc(p.ko)}</span></div><button class="icon-btn" data-act="speak-text" data-s="${esc(p.en)}" aria-label="${esc(p.en)} 듣기">${I.spk}</button></div>`;}).join('')}</div>
+    <div class="words">${sesPv(ses).map(id=>{const p=PV[id];return `<div class="w"><span class="dot ${pvLevel(id)}" title="${LEVEL_KO[pvLevel(id)]}"></span><div><span class="en">${esc(p.en)}</span> <span class="ko">${esc(p.ko)}</span></div><button class="icon-btn" data-act="speak-text" data-s="${esc(p.en)}" aria-label="${esc(p.en)} 듣기">${I.spk}</button></div>`;}).join('')}</div>
   </section>`;
 }
 
 /* --- 학습(카드) --- */
-function studyItems(){ const ses=ensureToday(); return ses.ids.map(id=>({k:'w',id})).concat((ses.pv||[]).map(id=>({k:'p',id}))); }
+function sesPv(ses){ return (ses.pv||[]).filter(id=>PV[id]); }
+function studyItems(){ const ses=ensureToday(); return ses.ids.map(id=>({k:'w',id})).concat(sesPv(ses).map(id=>({k:'p',id}))); }
 function startStudy(){ study={i:0,flip:false}; view='study'; markSeen(); render(); }
 function markSeen(){ const it=studyItems()[study.i]; if(!it) return; const s=it.k==='p'?pvStat(it.id):stat(it.id); if(!s.seen){s.seen=1;} S.cardViews++; save(); }
 function viewStudy(){
@@ -2049,7 +2258,7 @@ function viewQuestion(){
   }
   return `
   <section class="card">
-    <h2>${T.mode==='retry'?'오답 다시 풀기':'테스트'} <small class="num">${T.i+1} / ${T.qs.length}</small></h2>
+    <h2>${T.note?'오답노트 풀기':T.mode==='retry'?'오답 다시 풀기':'테스트'} <small class="num">${T.i+1} / ${T.qs.length}</small></h2>
     <div class="track"><div class="fill" style="width:${(T.i+1)/T.qs.length*100}%"></div></div>
   </section>
   <section class="card">
@@ -2067,7 +2276,7 @@ function viewResult(){
   const r=T.result;
   if(T.mode==='retry'){
     return `<section class="card" style="text-align:center">
-      <p class="eyebrow">오답 다시 풀기</p>
+      <p class="eyebrow">${T.note?'오답노트 풀기':'오답 다시 풀기'}</p>
       <div class="score num">${r.score}<small style="font-size:24px;color:var(--ink2)"> / ${T.qs.length}</small></div>
       <p>${r.score===T.qs.length?'모두 맞혔어요!':'틀린 문제는 아래에서 다시 확인해요.'}</p>
     </section>${wrongList()}
@@ -2089,10 +2298,43 @@ function viewResult(){
 function wrongList(){
   const r=T.result; if(!r.wrong.length) return '';
   return `<section class="card"><h2>틀린 문제 <small class="num">${r.wrong.length}개</small></h2>
+  <p class="sub">오답노트에 저장돼요. 오답노트에서 2번 맞히면 빠져요.</p>
   ${r.wrong.map(i=>{const q=T.qs[i];const g=T.answers[i];
     if(q.kind==='pv') return `<div class="wrong"><span>${esc(q.prompt)} <span class="sub">${esc(q.sub)}</span></span><span class="a">${esc(q.answer)}</span><span class="g">내 답: ${g?esc(g):'(비워둠)'}</span></div>`;
     const w=WORDS[q.id];
     return `<div class="wrong"><span>${esc(q.type==='mc'&&q.dir==='en2ko'?q.prompt:w.ko)} ${q.type==='mc'&&q.dir==='en2ko'?`<span class="sub">${esc(w.ko)}</span>`:''}</span><span class="a">${esc(q.answer)}</span><span class="g">내 답: ${g?esc(g):'(비워둠)'}</span></div>`;}).join('')}
+  </section>`;
+}
+
+/* --- 오답노트 --- */
+function wkey(q){ return (q.kind==='pv'?'p':'w')+q.id; }
+function noteWrong(q,ok){
+  if(!S.wrongs) S.wrongs={};
+  const k=wkey(q), e=S.wrongs[k];
+  if(ok){ if(e){ e.streak=(e.streak||0)+1; if(e.streak>=2) delete S.wrongs[k]; } }
+  else S.wrongs[k]=e?Object.assign({},e,{miss:(e.miss||1)+1,last:todayStr(),streak:0}):{t:q.kind==='pv'?'p':'w',id:q.id,miss:1,last:todayStr(),streak:0};
+}
+function wrongItems(){
+  return Object.entries(S.wrongs||{}).map(([k,e])=>Object.assign({k},e)).filter(e=>e.t==='p'?!!PV[e.id]:!!WORDS[e.id])
+    .sort((a,b)=>String(b.last||'').localeCompare(String(a.last||''))||(b.miss||0)-(a.miss||0));
+}
+function viewWrong(){
+  const L=wrongItems();
+  const rows=L.map(e=>{
+    const isP=e.t==='p'; const x=isP?PV[e.id]:WORDS[e.id];
+    return `<div class="wn"><div><span class="en" style="font-weight:700;font-size:16px">${esc(x.en)}</span> <span class="ko" style="color:var(--ink2)">${esc(x.ko)}</span>
+      ${isP?`<div class="ex">${pvHL(x)}<br>${esc(x.exko)}</div>`:''}
+      <div style="margin-top:4px"><span class="chip">${isP?'어휘':'단어'}</span> <span class="chip">${e.miss||1}번 틀림</span> <span class="sub">${prettyDate(e.last||todayStr())}</span></div></div>
+      <div class="acts"><button class="icon-btn" data-act="speak-text" data-s="${esc(x.en)}" aria-label="${esc(x.en)} 듣기">${I.spk}</button><button class="btn line" data-act="wn-done" data-k="${esc(e.k)}">외웠어요</button></div></div>`;
+  }).join('');
+  return `
+  <section class="card">
+    <h2>오답노트 <small class="num">${L.length}개</small></h2>
+    <p class="sub">테스트에서 틀린 단어와 어휘가 자동으로 모여요. 오답노트 문제를 2번 맞히면 노트에서 빠져요.</p>
+    ${L.length?`<button class="btn block" data-act="wn-practice">오답노트 풀기 (${Math.min(20,L.length)}문제)</button>`:''}
+  </section>
+  <section class="card">
+    ${L.length?`<div>${rows}</div>`:'<p class="empty">아직 틀린 문제가 없어요. 테스트에서 틀린 문제가 여기에 모여요.</p>'}
   </section>`;
 }
 
@@ -2193,6 +2435,7 @@ function viewReport(){
   <section class="card"><h2>최근 테스트</h2><div class="log">${recent||'<p class="empty">아직 테스트 기록이 없어요.</p>'}</div></section>
   ${OWNER&&!isParent()?`<section class="card"><h2>부모님 기능</h2><p class="sub">단어 올리기, 코인 설정, 상품권 교환은 PIN을 입력해야 열려요.</p><button class="btn" data-act="pin-open" data-n="report">PIN 입력</button></section>`:''}
   ${isParent()?uploadCard():''}
+  ${isParent()?pvUploadCard():''}
   ${isParent()?`<section class="card">
     <h2>설정</h2>
     ${[1,2,3].map(t=>`<div class="field"><label for="cname${t}">${t===1?'1단계 코인':t===2?'2단계 코인':'최종 코인'} 이름·이미지</label>
@@ -2265,7 +2508,7 @@ function finishTest(){
   const ses=ensureToday();
   let score=0; const wrong=[];
   T.qs.forEach((q,i)=>{
-    const ok=grade(q,T.answers[i]); const s=q.kind==='pv'?pvStat(q.id):stat(q.id); s.a++;
+    const ok=grade(q,T.answers[i]); const s=q.kind==='pv'?pvStat(q.id):stat(q.id); s.a++; noteWrong(q,ok);
     if(ok){score++; s.c++; } else { s.w++; s.c=Math.max(0,s.c-1); wrong.push(i); }
     s.seen=1;
     if(T.mode==='retry') S.qstats.retry++; else S.qstats[q.type]++;
@@ -2327,6 +2570,14 @@ function onAct(act,el){
     case 'bk-copy': bkCopy(); break;
     case 'bk-load': { const bi=document.getElementById('bkin'); try{ const o=bkDecode(bi?bi.value:''); BK.pend=o; const d=Object.keys(o.sessions||{}).length; openModal(`<h3>이 기록으로 바꿀까요?</h3><p class="sub">학습 ${d}일째, 코인 ${fmt(o.coins||0)}개 기록이에요. 지금 이 앱의 기록은 이 기록으로 바뀌어요.</p><button class="btn" data-act="bk-load-ok">가져오기</button><button class="btn line" data-act="modal-close">취소</button>`); }catch(err){ BK.msg=err.message; BK.ok=false; render(); } break; }
     case 'bk-load-ok': if(BK.pend){ bkApply(BK.pend); BK.pend=null; BK.code=''; BK.msg='기록을 가져왔어요.'; BK.ok=true; } modal=null; view='home'; render(); break;
+    case 'wn-done': if(S.wrongs) delete S.wrongs[el.dataset.k]; save(); render(); break;
+    case 'wn-practice': { const L=shuffle(wrongItems()).slice(0,20); if(!L.length) break;
+      const qs=L.map(e=>e.t==='p'?(Math.random()<.5?mkPvMC(e.id):mkPvShort(e.id)):(Math.random()<.5?mkMC(e.id):mkShort(e.id)));
+      T={qs:shuffle(qs),i:0,answers:[],mode:'retry',note:true,result:null}; view='test'; render(); window.scrollTo(0,0); break; }
+    case 'pv-del': UPV.rows.splice(+el.dataset.i,1); if(!UPV.rows.length) UPV={rows:null,busy:false,msg:'',done:'',pdf:null}; render(); break;
+    case 'pv-cancel': UPV={rows:null,busy:false,msg:'',done:'',pdf:null}; render(); break;
+    case 'pv-range': pvReadRange(); break;
+    case 'pv-add': { const r=addPvRows(UPV.rows||[]); UPV={rows:null,busy:false,msg:'',done:`${r.added}개를 새 어휘로 추가했어요${r.dup?`, 이미 있는 ${r.dup}개는 건너뛰었어요`:''}${r.bad?`, 빈칸을 만들 수 없는 ${r.bad}개는 빼고요`:''}. ${r.today?'오늘 어휘에 바로 반영했어요.':'내일 학습부터 먼저 나와요.'}`,pdf:null}; render(); break; }
     case 'modal-bg': break;
     default: if(typeof webAct==='function') webAct(act,el);
   }
@@ -2337,13 +2588,15 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]'); if(!el||el.disabled) return;
   onAct(el.dataset.act,el);
 });
-document.addEventListener('input',e=>{ const t=e.target; if(t.classList&&t.classList.contains('upin')&&UP.rows&&UP.rows[+t.dataset.i]) UP.rows[+t.dataset.i][t.dataset.f]=t.value; });
+document.addEventListener('input',e=>{ const t=e.target; if(t.dataset&&t.dataset.pi!==undefined&&UPV.rows&&UPV.rows[+t.dataset.pi]) UPV.rows[+t.dataset.pi][t.dataset.f]=t.value; if(t.classList&&t.classList.contains('upin')&&UP.rows&&UP.rows[+t.dataset.i]) UP.rows[+t.dataset.i][t.dataset.f]=t.value; });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='ans'){ e.preventDefault(); onAct('test-next'); }
   if(e.key==='Enter'&&e.target.id==='pin'){ e.preventDefault(); tryPin(); }
 });
 const DEFNAME={1:'별코인',2:'2단계 코인',3:'최종 코인'};
 document.addEventListener('change',e=>{
+  if(e.target.id==='pvfile'){ const fs=Array.from(e.target.files||[]); e.target.value=''; if(fs.length) handlePvFiles(fs); return; }
+  if(e.target.dataset&&e.target.dataset.pi!==undefined){ pvEdit(e.target); return; }
   if(e.target.id==='upfile'){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) handleFile(f); return; }
   const m=/^(cname|cfile)([123])$/.exec(e.target.id||''); if(!m) return; const t=+m[2];
   const nk=t===1?'coinName':'name'+t, ik=t===1?'coinImg':'img'+t;
